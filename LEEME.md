@@ -57,9 +57,20 @@ portfolio-proyecto/
 
 Las reglas sobre qué se puede publicar están en `NOTAS-INTERNAS.md`, un archivo local que no se sube al repositorio (está en `.gitignore`). Léelo antes de añadir fotos o textos.
 
+## Versiones del diseño
+
+- **v1 (actual):** la raíz del repositorio. Está guardada con la etiqueta git `v1`, así que siempre se puede recuperar tal cual (`git checkout v1`).
+- **v2 (rediseño, en construcción):** la carpeta `v2/`, publicada en https://manuserra.github.io/portfolio-nicolas-valiero/v2/
+  - Usa las mismas fotos (`../img/`) y los mismos textos (`../js/contenido.js`) que la v1: el material vive en un solo sitio.
+  - Su maqueta, sus estilos y su JS son propios (`v2/index.html`, `v2/css/`, `v2/js/`).
+  - Lleva `noindex` para que los buscadores no la indexen mientras es un borrador.
+- **Cuando la v2 esté aprobada:** se mueve a la raíz (ajustando las rutas `../img/` → `img/`), se quita el `noindex` y la v1 queda en la etiqueta `v1` (o en una carpeta `v1/` si se quiere mantener online).
+
 ## Publicar los cambios
 
-La web está en Netlify, en la cuenta de Nicolás. Para actualizarla:
+**Link público propio (GitHub Pages):** https://manuserra.github.io/portfolio-nicolas-valiero/ — se actualiza solo con cada push a `main` (v1 en la raíz, v2 en `/v2/`).
+
+**Netlify (web de Nicolás):** la web está en Netlify, en la cuenta de Nicolás. Para actualizarla:
 
 1. Comprime en un .zip el **contenido** de esta carpeta: `index.html`, `css`, `js` e `img` en la raíz del zip. El LEEME.md no hace falta.
 2. En Netlify, entra en el proyecto **nicolasvaliero** y sube el zip como nueva versión. Hay que hacerlo desde la cuenta de Nicolás o pidiéndole acceso.

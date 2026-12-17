@@ -1,0 +1,38 @@
+/* =============================================================
+   VERSIÓN 2 — punto de partida
+   Solo hay una base neutra y las buenas prácticas que conviene mantener
+   (rejilla de 8 px, tamaños fluidos, mobile first). El diseño es libre.
+   ============================================================= */
+
+:root {
+  /* Escala de espacios en rejilla de 8 px (4 y 12 solo para ajustes finos) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: clamp(16px, calc(13.33px + 0.741vw), 32px);      /* 16 / 24 / 32 */
+  --sp-6: clamp(24px, calc(21.33px + 0.741vw), 48px);      /* 24 / 32 / 40 */
+  --sp-7: clamp(32px, calc(26.67px + 1.481vw), 72px);      /* 32 / 48 / 64 */
+  --sp-8: clamp(40px, calc(32px + 2.222vw), 96px);         /* 40 / 64 / 88 */
+  --gutter: clamp(20px, 3.34vw, 128px);
+}
+@supports (width: round(nearest, 13px, 8px)) {
+  :root {
+    --sp-5: round(nearest, clamp(16px, calc(13.33px + 0.741vw), 32px), 8px);
+    --sp-6: round(nearest, clamp(24px, calc(21.33px + 0.741vw), 48px), 8px);
+    --sp-7: round(nearest, clamp(32px, calc(26.67px + 1.481vw), 72px), 8px);
+    --sp-8: round(nearest, clamp(40px, calc(32px + 2.222vw), 96px), 8px);
+    --gutter: round(nearest, clamp(20px, 3.34vw, 128px), 4px);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.wrap { padding: var(--sp-8) var(--gutter); display: grid; gap: var(--sp-5); justify-items: start; }
+.label { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.title { margin: 0; font-size: clamp(48px, 8vw, 160px); line-height: 1; font-weight: 400; }
+.photo { width: min(100%, 480px); aspect-ratio: 2 / 3; object-fit: cover; }
