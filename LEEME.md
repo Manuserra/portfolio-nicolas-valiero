@@ -68,11 +68,19 @@ Las reglas sobre qué se puede publicar están en `NOTAS-INTERNAS.md`, un archiv
   - **Cambiar portadas, orden de fotos o la ficha de un proyecto:** `v2/js/datos.js`. Cada foto lleva su `alt`; en Monasterio, también su `serie`. Los textos largos son claves de `js/contenido.js`.
   - Teclado: flechas para pasar fotos, `I` abre la info del proyecto, `Esc` cierra el panel o vuelve a trabajos.
   - Lleva `noindex` para que los buscadores no la indexen mientras es un borrador.
-- **Cuando la v2 esté aprobada:** se mueve a la raíz (ajustando las rutas `../img/` → `img/`), se quita el `noindex` y la v1 queda en la etiqueta `v1` (o en una carpeta `v1/` si se quiere mantener online).
+- **v3 (rediseño, en construcción):** la carpeta `v3/`, publicada en https://manuserra.github.io/portfolio-nicolas-valiero/v3/
+  - Misma base que la v2: fotos de `../img/`, textos de `../js/contenido.js`, `noindex`.
+  - Diseño: fondo blanco y una sola tipografía, Instrument Sans (Google Fonts), en dos tamaños: navegación (peso 500) y pies (peso 400, cifras tabulares).
+  - *Home:* un proyecto a la vez, con su foto grande y abajo la tira de los 4 proyectos, que pasa sola cada 5 s con una línea de progreso (se pausa al pasar el ratón).
+  - *Index:* las 71 fotos de todos los proyectos, en su proporción natural, numeradas, con selector de tamaño (1 · 2 · 3).
+  - *Proyecto:* fotos en vertical con contador, ficha abajo y panel «Sobre el proyecto» con fondo de cristal.
+  - *Info:* perfil y CV maquetados como tabla.
+  - Rutas: `#/` home · `#/index` · `#/monasterio/12` · `#/info`. Datos (portadas, orden, proporciones): `v3/js/datos.js`.
+- **Cuando una versión esté aprobada (v2 o v3):** se mueve a la raíz (ajustando las rutas `../img/` → `img/`), se quita el `noindex` y la v1 queda en la etiqueta `v1` (o en una carpeta `v1/` si se quiere mantener online).
 
 ## Publicar los cambios
 
-**Link público propio (GitHub Pages):** https://manuserra.github.io/portfolio-nicolas-valiero/ — se actualiza solo con cada push a `main` (v1 en la raíz, v2 en `/v2/`).
+**Link público propio (GitHub Pages):** https://manuserra.github.io/portfolio-nicolas-valiero/ — se actualiza solo con cada push a `main` (v1 en la raíz, v2 en `/v2/`, v3 en `/v3/`).
 
 **Netlify (web de Nicolás):** la web está en Netlify, en la cuenta de Nicolás. Para actualizarla:
 
