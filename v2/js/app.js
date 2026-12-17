@@ -177,6 +177,9 @@
     cabecera(r);
     if (panel.open) panel.close();
     document.body.classList.toggle('is-gallery', r.vista === 'galeria');
+    // Info va en negativo: fondo negro y texto blanco
+    document.documentElement.classList.toggle('is-dark', r.vista === 'info');
+    document.querySelector('meta[name="theme-color"]').content = r.vista === 'info' ? '#000000' : '#ffffff';
     gal = null;
     if (r.vista === 'trabajos') { vista.innerHTML = trabajos(); document.title = 'Nicolás Valiero'; }
     if (r.vista === 'info') { vista.innerHTML = info(); document.title = 'Info — Nicolás Valiero'; }
