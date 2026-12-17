@@ -41,7 +41,7 @@
   /* Ancho, márgenes y separación entre fotos */
   --max: 1920px;                                           /* ancho máximo del contenido */
   --gutter: clamp(20px, 3.34vw, 128px);                    /* margen lateral: 20 / 48 / 84 */
-  --gap: clamp(8px, calc(5.33px + 0.741vw), 32px);         /* entre fotos: 8 / 16 / 24 */
+  --gap: clamp(12px, calc(4px + 1.481vw), 40px);           /* entre fotos: 12 / 24 / 40 */
 
   /* Tamaños de texto (valor a 1440 px entre paréntesis) */
   --fs-label-xs: clamp(10.5px, calc(7.4px + 0.25vw), 14px);   /* 11 */
@@ -82,7 +82,7 @@
     --sp-9: round(nearest, clamp(56px, calc(42.67px + 3.704vw), 144px), 8px);
     --sp-10: round(nearest, clamp(72px, calc(53.33px + 5.185vw), 192px), 8px);
     --gutter: round(nearest, clamp(20px, 3.34vw, 128px), 4px);
-    --gap: round(nearest, clamp(8px, calc(5.33px + 0.741vw), 32px), 8px);
+    --gap: round(nearest, clamp(12px, calc(4px + 1.481vw), 40px), 4px);
   }
 }
 
