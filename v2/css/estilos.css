@@ -31,13 +31,6 @@
   --bar: 56px;                                          /* alto de cabecera y pie */
 }
 @media (min-width: 900px) { :root { --bar: 64px; } }
-/* Info en negativo */
-:root.is-dark {
-  --paper: #000000;
-  --ink: #ffffff;
-  --mute: #8c8c8c;            /* contraste 6:1 sobre negro */
-  color-scheme: dark;
-}
 @supports (width: round(nearest, 13px, 8px)) {
   :root {
     --sp-5: round(nearest, clamp(16px, calc(13.33px + 0.741vw), 32px), 8px);
@@ -55,9 +48,7 @@ html {
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
   letter-spacing: 0.01em; color: var(--ink); background: var(--paper);
-  transition: background-color .4s ease, color .4s ease;
 }
-.top { transition: background-color .4s ease; }
 @supports (width: round(nearest, 13px, 4px)) {
   html { line-height: round(nearest, calc(var(--fs) * var(--lh)), 4px); }
 }
