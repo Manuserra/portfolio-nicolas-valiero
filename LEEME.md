@@ -63,6 +63,10 @@ Las reglas sobre qué se puede publicar están en `NOTAS-INTERNAS.md`, un archiv
 - **v2 (rediseño, en construcción):** la carpeta `v2/`, publicada en https://manuserra.github.io/portfolio-nicolas-valiero/v2/
   - Usa las mismas fotos (`../img/`) y los mismos textos (`../js/contenido.js`) que la v1: el material vive en un solo sitio.
   - Su maqueta, sus estilos y su JS son propios (`v2/index.html`, `v2/css/`, `v2/js/`).
+  - Diseño: solo Times, un único tamaño de texto, blanco y negro. Secciones: *Trabajo* (los 4 proyectos), galería de cada proyecto (una foto a la vez, con «Ver todo» y el panel «Info» con fondo de cristal) e *Info* (perfil, experiencia, formación, idiomas y contacto).
+  - Rutas: `#/` trabajos · `#/monasterio/3` foto 3 de Monasterio · `#/monasterio/todo` miniaturas · `#/info`.
+  - **Cambiar portadas, orden de fotos o la ficha de un proyecto:** `v2/js/datos.js`. Cada foto lleva su `alt`; en Monasterio, también su `serie`. Los textos largos son claves de `js/contenido.js`.
+  - Teclado: flechas para pasar fotos, `I` abre la info del proyecto, `Esc` cierra el panel o vuelve a trabajos.
   - Lleva `noindex` para que los buscadores no la indexen mientras es un borrador.
 - **Cuando la v2 esté aprobada:** se mueve a la raíz (ajustando las rutas `../img/` → `img/`), se quita el `noindex` y la v1 queda en la etiqueta `v1` (o en una carpeta `v1/` si se quiere mantener online).
 
