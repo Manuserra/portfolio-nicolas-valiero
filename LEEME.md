@@ -31,13 +31,17 @@ portfolio-proyecto/
 ## Tareas habituales
 
 - **Cambiar un texto:** busca la clave en `js/contenido.js` y edítala en `"es"` y en `"en"`. Si no la encuentras, busca el texto en `index.html` para ver qué clave `{{t.…}}` usa.
+- **Galerías: dos patrones fijos.**
+  - *Proyectos* (In the Middle, La Nativa, Monasterio × Norte): abren con una foto horizontal a todo el ancho y debajo `<div class="grid series series--4">`, con **4 verticales a la vista** (2 en móvil).
+  - *Series de Monasterio* (01, 02, 03, 04 y Detalles): `<div class="grid series series--3">`, con **3 verticales a la vista** (1 en móvil).
+  - Las fotos que no se ven al principio van dentro de `<sc-if>`, en la misma rejilla, y aparecen con «Ver serie completa».
 - **Añadir una foto:**
   1. Copia la foto en `img/`.
-  2. Añádela en `index.html`, dentro del `<div class="grid series">` de la serie que toque:
+  2. Añádela en `index.html`, dentro de la rejilla de su serie:
      `<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/NOMBRE.jpg" alt="Descripción" loading="lazy" class="ph"></button>`
-     Si la foto es horizontal, usa `class="zoom wide"`: ocupará 2 columnas con el mismo alto que una vertical.
-  3. Todas las series siguen el mismo patrón: **4 fotos verticales a la vista** y el resto dentro de `<sc-if>`. Si la foto va dentro del `<sc-if>`, suma 1 al número de esa serie en `desplegables` (en `contenido.js`).
-- **Nueva serie:** copia el bloque de una serie existente (`<div class="grid series">` con sus 4 fotos, el `<sc-if value="{{showXX}}" hint-placeholder-val="{{ false }}">` con el resto y el botón `<button type="button" data-act="tXX" class="btn-more">{{lXX}}</button>`), cambia `XX` por una clave nueva y añade `"XX": N` en `desplegables`.
+     Foto horizontal dentro de una serie de Monasterio: `class="zoom wide"` (ocupa 2 columnas con el mismo alto que una vertical). Foto de apertura de un proyecto: `class="zoom opener"`, antes de la rejilla.
+  3. Si la foto va dentro del `<sc-if>`, suma 1 al número de esa serie en `desplegables` (en `contenido.js`).
+- **Nueva serie:** copia el bloque de una serie del mismo tipo (rejilla, `<sc-if value="{{showXX}}" hint-placeholder-val="{{ false }}">` y botón `<button type="button" data-act="tXX" class="btn-more">{{lXX}}</button>`), cambia `XX` por una clave nueva y añade `"XX": N` en `desplegables`.
 - **Colores y tipografía:** fondo `#F3F1EC`, texto `#111111`, gris `#5E5A54`, líneas `#C9C4BA`. Tipografías: Cormorant Garamond y IBM Plex Mono, ambas de Google Fonts. Todo está en las variables de `:root`, al principio de `css/estilos.css`.
 
 ## Diseño adaptable (responsive)

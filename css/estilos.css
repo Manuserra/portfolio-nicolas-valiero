@@ -353,28 +353,36 @@ a { color: var(--ink); text-decoration: none; }
   margin-bottom: var(--sp-5);
   --fs: var(--fs-label-sm);
 }
-/* Todas las series siguen el mismo patrón: una fila de 4 fotos a la vista
-   (2 por fila en móvil) y el resto en «Ver serie completa», en la misma rejilla.
-   Las fotos verticales van en 2:3; las horizontales (.wide) ocupan 2 columnas
-   y miden lo mismo de alto que una vertical. */
-.series {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-}
-@media (min-width: 900px) { .series { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Dos patrones de galería, siempre en la misma rejilla:
+   - .series--4 (proyectos): abren con una foto horizontal a todo el ancho (.opener)
+     y debajo filas de 4 verticales (2 en móvil).
+   - .series--3 (series de Monasterio): filas de 3 verticales (1 en móvil).
+   Las fotos verticales van en 2:3. Una horizontal dentro de la rejilla (.wide)
+   ocupa 2 columnas con el mismo alto que una vertical. */
+.series { display: grid; gap: var(--gap); container-type: inline-size; }
 .series > * { min-width: 0; }
-.series .wide { grid-column: span 2; }
+.series--4 { --cols: 2; }
+.series--3 { --cols: 1; }
+@media (min-width: 600px) { .series--3 { --cols: 3; } }
+@media (min-width: 900px) { .series--4 { --cols: 4; } }
+.series { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
 
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .ph { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #E6E2DA; }
-/* Horizontal a 2 columnas: su alto es exactamente el de una vertical 2:3
-   (ancho de una columna × 1,5), calculado con el ancho de la rejilla (cqi). */
-.series { container-type: inline-size; --cols: 2; }
-@media (min-width: 900px) { .series { --cols: 4; } }
-.wide .ph { aspect-ratio: 4 / 3; }
-@supports (width: 1cqi) {
-  .wide .ph { aspect-ratio: auto; height: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.5); }
+
+/* Foto de apertura de cada proyecto: horizontal a todo el ancho */
+.opener { margin-bottom: var(--gap); }
+.opener .ph { aspect-ratio: 3 / 2; max-height: 88vh; }
+@supports (height: 1svh) { .opener .ph { max-height: 88svh; } }
+
+/* Horizontal dentro de la rejilla: 2 columnas, alto = ancho de columna × 1,5 */
+.wide .ph { aspect-ratio: 3 / 2; }
+@media (min-width: 600px) {
+  .series--3 .wide { grid-column: span 2; }
+  .series--3 .wide .ph { aspect-ratio: 4 / 3; }
+  @supports (width: 1cqi) {
+    .series--3 .wide .ph { aspect-ratio: auto; height: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.5); }
+  }
 }
 @media (hover: hover) {
   .zoom .ph { transition: opacity .25s; }
