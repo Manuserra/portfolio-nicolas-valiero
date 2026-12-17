@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nicolás Valiero — Portfolio</title>
+<meta name="description" content="Nicolás Valiero — Diseñador de moda, patronista y jefe de producción. Portfolio: Monasterio, In the Middle, La Nativa, Monasterio × Norte.">
+<meta property="og:title" content="Nicolás Valiero — Portfolio">
+<meta property="og:description" content="Nicolás Valiero — Diseñador de moda, patronista y jefe de producción. Portfolio: Monasterio, In the Middle, La Nativa, Monasterio × Norte.">
+<meta property="og:image" content="img/m4.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- PLANTILLA DE LA WEB. Los textos van como {{t.CLAVE}} y se editan en js/contenido.js -->
+<template id="plantilla">
+<div class="page">
+<div class="wrap">
+
+<section id="inicio" aria-label="Portada" class="hero">
+<div class="hero-media">
+<img src="img/m4.jpg" alt="Look de Monasterio de espaldas: camisa y pantalón naranja con lazos largos">
+<img src="img/m3.jpg" alt="Primer plano de la máscara bordada a mano">
+</div>
+<div aria-hidden="true" class="hero-shade"></div>
+<div class="hero-inner">
+<header class="site-header">
+<a href="#inicio" class="brand">Nicolás Valiero</a>
+<nav aria-label="Secciones" class="site-nav">
+<a href="#experiencia">{{t.navExp}}</a>
+<a href="#trabajo">{{t.navWork}}</a>
+<a href="#enfoque">{{t.navProfile}}</a>
+<a href="#contacto" class="nav-cta">{{t.contact}}</a>
+</nav>
+<span role="group" aria-label="Idioma / Language" class="lang">
+<button type="button" data-act="setEs" aria-pressed="{{esPressed}}" class="lang-btn">ES</button>
+<span aria-hidden="true" class="lang-sep">/</span>
+<button type="button" data-act="setEn" aria-pressed="{{enPressed}}" class="lang-btn">EN</button>
+</span>
+</header>
+<div class="hero-copy">
+<p class="hero-kicker">{{t.available}}</p>
+<h1 class="hero-title">Nicolás<br>Valiero</h1>
+<p class="hero-caption">{{t.heroCaption}}</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Presentación" class="intro">
+<div class="main-col">
+<p class="role">{{t.role}}</p>
+<p class="intro-text">{{t.intro}}</p>
+</div>
+<div class="cta-row">
+<a href="#trabajo" class="btn btn-solid">{{t.viewWork}}</a>
+<a href="#contacto" class="btn btn-outline">{{t.contact}}</a>
+</div>
+</section>
+
+<section id="experiencia" class="section section--ruled">
+<div class="sec-head">
+<h2 class="h2">{{t.experience}}</h2>
+<p class="sec-num">01</p>
+</div>
+<sc-for list="{{jobs}}" as="job" hint-placeholder-count="5">
+<div class="job">
+<span class="job-dates">{{job.dates}}</span>
+<div class="job-firmcol">
+<p class="job-firm">{{job.firm}}</p>
+<p class="job-place">{{job.place}}</p>
+</div>
+<div class="job-desc">
+<p class="job-title">{{job.title}}</p>
+<p class="job-role">{{job.role}}</p>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section id="trabajo" class="section section--bottom">
+<div class="sec-head">
+<h2 class="h2">{{t.selectedWork}}</h2>
+<p class="sec-num">02</p>
+</div>
+<nav aria-label="Proyectos" class="idx">
+<a href="#monasterio" class="idx-row">
+<span class="idx-num">01</span>
+<img src="img/nw_P1.jpg" alt="" class="idx-thumb">
+<span class="idx-name">Monasterio</span>
+<span class="idx-desc">{{t.k0}}</span>
+<span aria-hidden="true" class="idx-arrow">↓</span>
+</a>
+<a href="#itm" class="idx-row">
+<span class="idx-num">02</span>
+<img src="img/i25.jpg" alt="" class="idx-thumb">
+<span class="idx-name">In the Middle</span>
+<span class="idx-desc">{{t.k1}}</span>
+<span aria-hidden="true" class="idx-arrow">↓</span>
+</a>
+<a href="#lanativa" class="idx-row">
+<span class="idx-num">03</span>
+<img src="img/n2.jpg" alt="" class="idx-thumb">
+<span class="idx-name">La Nativa</span>
+<span class="idx-desc">{{t.k2}}</span>
+<span aria-hidden="true" class="idx-arrow">↓</span>
+</a>
+<a href="#norte" class="idx-row">
+<span class="idx-num">04</span>
+<img src="img/nw_N9.jpg" alt="" class="idx-thumb">
+<span class="idx-name">Monasterio × Norte</span>
+<span class="idx-desc">{{t.n0}}</span>
+<span aria-hidden="true" class="idx-arrow">↓</span>
+</a>
+</nav>
+
+<div id="monasterio" class="proj-head">
+<div class="proj-title">
+<p class="eyebrow">{{t.k3}}</p>
+<h3 class="h3 h3-lg">Monasterio</h3>
+</div>
+<div class="proj-text">
+<p class="lead">{{t.k4}}</p>
+<dl class="facts"><div><dt>{{t.k5}}</dt><dd>{{t.k10}}</dd></div><div><dt>{{t.k6}}</dt><dd>{{t.matMon}}</dd></div><div><dt>{{t.k7}}</dt><dd>{{t.k12}}</dd></div><div><dt>{{t.k8}}</dt><dd>{{t.k13}}</dd></div></dl>
+<p class="credit">{{t.photo}} <span class="nocase">@the.polf</span></p>
+</div>
+</div>
+
+<div class="series-head">
+<span>{{t.k14}}</span>
+<span class="muted">{{t.modelL}} <span class="nocase">@laflacapretini</span></span>
+</div>
+
+<div class="grid g3">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m2.jpg" alt="Conjunto naranja de camisa y pantalón con máscara bordada" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m17.jpg" alt="Set gris de camisa corta y pantalón con flores bordadas" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m9.jpg" alt="Abrigo crudo con apliques circulares y cinturón en movimiento" loading="lazy" class="ph ph-34"></button>
+</div>
+
+<sc-if value="{{show01}}" hint-placeholder-val="{{ false }}">
+<div class="grid g3">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m23.jpg" alt="Camisa de lino verde agua con bordado de rostro" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m3.jpg" alt="Primer plano de la máscara bordada a mano" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m28.jpg" alt="De espaldas, camisa y pantalón de lino con la cinta de la máscara al aire" loading="lazy" class="ph ph-34"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="t01" class="btn-more">{{l01}}</button></div>
+
+<div class="series-head">
+<span>{{t.s4title}}</span>
+<span class="muted">{{t.modelL}} <span class="nocase">@piabongoll</span> · {{t.photo}} <span class="nocase">@the.polf</span></span>
+</div>
+
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P6.jpg" alt="Conjunto de lino crudo con caras bordadas, recostada entre frutas y candelabros" loading="lazy" class="ph ph-32"></button>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P1.jpg" alt="Camisa y pantalón de lino crudo bordados, sentada junto a un bodegón" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P2.jpg" alt="Primer plano con camisa de lino bordada y rama de eucalipto" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P18.jpg" alt="Traje de chaqueta corta y pantalón de gabardina rosa con serigrafía" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P23.jpg" alt="Abrigo y pantalón de gabardina con estampado de leopardo" loading="lazy" class="ph ph-23"></button>
+</div>
+
+<sc-if value="{{show04}}" hint-placeholder-val="{{ false }}">
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P4.jpg" alt="Conjunto de lino crudo con caras bordadas, de pie" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P15.jpg" alt="Camisa corta y pantalón de cuadros vichy" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P19.jpg" alt="Traje de gabardina rosa con serigrafía y flores blancas" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P22.jpg" alt="Detalle del cuello alto del abrigo de leopardo" loading="lazy" class="ph ph-23"></button>
+</div>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P9.jpg" alt="Espalda y volumen del conjunto de lino bordado" loading="lazy" class="ph ph-32"></button>
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_P12.jpg" alt="Top y falda con estampado de leopardo" loading="lazy" class="ph ph-23"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="t04" class="btn-more">{{l04}}</button></div>
+
+<div class="series-head">
+<span>{{t.k16}}</span>
+</div>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m59.jpg" alt="Americana de lino gris con flores bordadas" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m56.jpg" alt="Conjunto de camisa y pantalón de lino marrón de hombre" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m66.jpg" alt="Peto de lino crudo con botones" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m72.jpg" alt="Top y falda larga abotonada en lino terracota" loading="lazy" class="ph ph-34"></button>
+</div>
+
+<sc-if value="{{show02}}" hint-placeholder-val="{{ false }}">
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m48.jpg" alt="Mono de lino verde oliva de hombre" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m52.jpg" alt="Camisa negra de lino sin mangas de hombre" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m69.jpg" alt="Top de tirantes y falda larga de lino crudo" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m75.jpg" alt="Top corto y short de lino crudo" loading="lazy" class="ph ph-34"></button>
+</div>
+<div class="grid g3">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m79.jpg" alt="Camisa azul de cuello mao con bordados" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m83.jpg" alt="Camisa azul bordada anudada a la cintura" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m62.jpg" alt="Pareja con camisas grises bordadas" loading="lazy" class="ph ph-34"></button>
+</div>
+<div class="grid g2">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m84.jpg" alt="Conjunto naranja de camisa y pantalón ancho, de frente" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m87.jpg" alt="Conjunto naranja de camisa y pantalón ancho, tres cuartos" loading="lazy" class="ph ph-34"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="t02" class="btn-more">{{l02}}</button></div>
+
+<div class="series-head">
+<span>{{t.k17}}</span>
+<span class="muted">{{t.k18}}</span>
+</div>
+
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s7.jpg" alt="Modelo con sombrero y pantalón de tirantes gris apoyado en un mueble de madera entre plantas" loading="lazy" class="ph ph-32"></button>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s3.jpg" alt="Top amarillo amplio y pantalón con luz de atardecer" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s14.jpg" alt="Mono verde frente a una celosía" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s10.jpg" alt="Retrato en blanco y negro con top de tirantes abotonado y pantalón" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s11.jpg" alt="Top de tirantes y pantalón ancho gris junto a una vasija" loading="lazy" class="ph ph-23"></button>
+</div>
+
+<sc-if value="{{show03}}" hint-placeholder-val="{{ false }}">
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s15.jpg" alt="Traje de lino crudo de mujer entre vegetación" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s6.jpg" alt="Camisa estampada en blanco y negro con sombrero entre palmeras" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m44.jpg" alt="Camisa a rayas sin mangas junto a una celosía" loading="lazy" class="ph ph-23"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/s8.jpg" alt="Conjunto de lino en la orilla del mar" loading="lazy" class="ph ph-23"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="t03" class="btn-more">{{l03}}</button></div>
+
+<div class="series-head">
+<span>{{t.k19}}</span>
+<span class="muted">{{t.k20}}</span>
+</div>
+
+<div class="grid g3">
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m24.jpg" alt="Detalle del bordado de línea sobre la camisa" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k21}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m6.jpg" alt="Detalle de apliques circulares sobre abrigo crudo" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k22}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m60.jpg" alt="Detalle de solapa y bordado de la americana" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k23}}</figcaption></figure>
+</div>
+
+<sc-if value="{{showDet}}" hint-placeholder-val="{{ false }}">
+<div class="grid g3">
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m26.jpg" alt="Detalle de bordado sobre camisa y pantalón de lino" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k24}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m49.jpg" alt="Detalle de anilla metálica en la manga del mono" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k25}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m71.jpg" alt="Espalda con tirantes cruzados" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k26}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m74.jpg" alt="Espalda del top terracota con cierre de botones" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k27}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m76.jpg" alt="Espalda del top corto con botones y short" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k28}}</figcaption></figure>
+<figure><button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/m93.jpg" alt="Carteras de piel cosidas a mano en cuatro colores" loading="lazy" class="ph ph-34"></button><figcaption>{{t.k29}}</figcaption></figure>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="tDet" class="btn-more">{{lDet}}</button></div>
+
+<div id="itm" class="proj-head proj-head--rule">
+<div class="proj-title">
+<p class="eyebrow">{{t.k30}}</p>
+<h3 class="h3 h3-sm">In the Middle</h3>
+</div>
+<div class="proj-text">
+<p class="lead">{{t.k31}}</p>
+<dl class="facts"><div><dt>{{t.k5}}</dt><dd>{{t.k32}}</dd></div><div><dt>{{t.k6}}</dt><dd>{{t.k11}}</dd></div><div><dt>{{t.k9}}</dt><dd>{{t.itmGarm}}</dd></div><div><dt>{{t.itmModelsL}}</dt><dd>Hampton · Milano · Positano · Masai Mara · Kyoto · Formentera</dd></div></dl>
+<p class="credit">{{t.photo}} <span class="nocase">@the.polf</span></p>
+</div>
+</div>
+
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i25.jpg" alt="Conjunto de camisa y pantalón de lino blanco, sentado entre palmeras" loading="lazy" class="ph ph-32"></button>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i1.jpg" alt="Camisa de lino blanca de cuello mao y manga larga" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i2.jpg" alt="Camisa de lino negra de manga larga" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i3.jpg" alt="Camisa de lino blanca de cuello mao y manga corta" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i12.jpg" alt="Camisa de lino crudo con cuello en V" loading="lazy" class="ph ph-34"></button>
+</div>
+
+<sc-if value="{{showItm}}" hint-placeholder-val="{{ false }}">
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i5.jpg" alt="Conjunto de camisa y pantalón de lino negro" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i15.jpg" alt="Camisa de lino verde oliva" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i24.jpg" alt="Conjunto de lino blanco en una terraza" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/i7.jpg" alt="Detalle de camisa de lino negra cruzada con botón" loading="lazy" class="ph ph-34"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="tItm" class="btn-more">{{lItm}}</button></div>
+
+<div id="lanativa" class="proj-head proj-head--rule">
+<div class="proj-title">
+<p class="eyebrow">{{t.k34}}</p>
+<h3 class="h3 h3-sm">La Nativa</h3>
+</div>
+<div class="proj-text">
+<p class="lead">{{t.k35}}</p>
+<dl class="facts"><div><dt>{{t.k5}}</dt><dd>{{t.k32}}</dd></div><div><dt>{{t.k6}}</dt><dd>{{t.k11}}</dd></div><div><dt>{{t.k9}}</dt><dd>{{t.k36}}</dd></div></dl>
+<p class="credit">{{t.photo}} <span class="nocase">@the.polf</span></p>
+</div>
+</div>
+
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n2.jpg" alt="Vestido de lino blanco en la orilla del mar al atardecer" loading="lazy" class="ph ph-32"></button>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n17.jpg" alt="Camisa vestido de lino blanca" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n11.jpg" alt="Vestido cruzado de lino crudo entre palmeras" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n22.jpg" alt="Vestido largo de lino negro, de frente" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n24.jpg" alt="Blusa de lino blanca con pantalón negro de tirantes" loading="lazy" class="ph ph-34"></button>
+</div>
+
+<sc-if value="{{showNat}}" hint-placeholder-val="{{ false }}">
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n19.jpg" alt="Camisa vestido larga de lino blanca, cuerpo entero" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n23.jpg" alt="Vestido largo de lino negro, de espaldas" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n25.jpg" alt="Vestido de lino blanco con cinta al aire" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/n13.jpg" alt="Detalle en blanco y negro de lazo anudado a la cintura" loading="lazy" class="ph ph-34"></button>
+</div>
+</sc-if>
+
+<div class="more"><button type="button" data-act="tNat" class="btn-more">{{lNat}}</button></div>
+
+<div id="norte" class="proj-head proj-head--rule">
+<div class="proj-title">
+<p class="eyebrow">{{t.n1}}</p>
+<h3 class="h3 h3-sm">Monasterio × Norte</h3>
+</div>
+<div class="proj-text">
+<p class="lead">{{t.n2}}</p>
+<dl class="facts"><div><dt>{{t.k5}}</dt><dd>{{t.n3}}</dd></div><div><dt>{{t.n4}}</dt><dd>{{t.n5}}</dd></div></dl>
+<p class="credit">{{t.collab}} <a href="https://instagram.com/norte.official" class="nocase ext-link">@norte.official</a></p>
+<p class="credit">{{t.photo}} <span class="nocase">@the.polf</span></p>
+</div>
+</div>
+
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_N4.jpg" alt="Sandalia de borreguito y bolso de red con asa de piel, vistos desde arriba" loading="lazy" class="ph ph-32"></button>
+
+<div class="grid g4">
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_N2.jpg" alt="Sandalia de ante con hebilla sobre una pieza de cerámica" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_N3.jpg" alt="Par de sandalias de tiras cruzadas con hebilla" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_N7.jpg" alt="Sandalia de borreguito sobre un sombrero vaquero" loading="lazy" class="ph ph-34"></button>
+<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/nw_N9.jpg" alt="Sandalia de borreguito sobre piedras y espejo" loading="lazy" class="ph ph-34"></button>
+</div>
+
+
+</section>
+
+<section id="enfoque" class="approach">
+<p class="approach-label">{{t.k37}}</p>
+<div class="main-col">
+<p class="approach-statement">{{t.k38}}</p>
+<p class="approach-body">{{t.k39}}</p>
+</div>
+</section>
+
+<section id="perfil" class="profile">
+<div>
+<p class="col-label">{{t.k40}}</p>
+<ul class="list">
+<li>{{t.k41}}</li><li>{{t.k42}}</li><li>{{t.k43}}</li><li>{{t.k44}}</li><li>{{t.k45}}</li><li>{{t.k46}}</li><li>{{t.k47}}</li><li>{{t.spEmb}}</li><li>{{t.spPrint}}</li><li>{{t.spShoe}}</li>
+</ul>
+</div>
+<div>
+<p class="col-label">{{t.k48}}</p>
+<p class="edu">{{t.k49}}</p>
+<p class="edu-meta">Universidad de la República · Montevideo · 2018 — 2022</p>
+<p class="edu">{{t.k50}}</p>
+<p class="edu-meta">U.T.U. · Montevideo · 2017 — 2019</p>
+<p class="edu">{{t.k51}}</p>
+<p class="edu-meta">Instituto BIOS · 2017</p>
+</div>
+<div>
+<p class="col-label">{{t.k52}}</p>
+<ul class="list">
+<li>{{t.lang_spanish}} <span class="lvl">{{t.k53}}</span></li>
+<li>{{t.lang_english}} <span class="lvl">{{t.k54}}</span></li>
+<li>{{t.lang_italian}} <span class="lvl">{{t.k55}}</span></li>
+<li>{{t.lang_catalan}} <span class="lvl">{{t.k55}}</span></li>
+<li>{{t.lang_portuguese}} <span class="lvl">{{t.k56}}</span></li>
+</ul>
+</div>
+</section>
+
+<section id="contacto" class="contact">
+<p class="contact-label">{{t.k57}}</p>
+<p class="contact-lead">{{t.k58}}</p>
+<a href="mailto:nicolasdiazvaliero@gmail.com" class="email">nicolasdiazvaliero@gmail.com</a>
+<div class="contact-links">
+<a href="tel:+34618502677">{{t.phoneLabel}} · +34 618 502 677</a>
+<a href="https://www.linkedin.com/in/nicol%C3%A1s-valiero-2278892b0/">LinkedIn ↗</a>
+<a href="https://instagram.com/_monasterio_">Instagram @_monasterio_ ↗</a>
+</div>
+</section>
+
+<footer class="footer">
+<span>Nicolás Valiero · Madrid</span>
+
+</footer>
+
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{t.viewer}}" class="lb">
+<img src="{{lbSrc}}" alt="{{lbAlt}}" class="lb-img">
+<button type="button" data-act="lbClose" aria-label="{{t.close}}" class="lb-btn lb-close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="button" data-act="lbPrev" aria-label="{{t.prev}}" class="lb-btn lb-prev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" data-act="lbNext" aria-label="{{t.next}}" class="lb-btn lb-next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<p class="lb-count">{{lbCount}}</p>
+</div>
+</sc-if>
+</div>
+</div>
+</template>
+<div id="app"></div>
+<script src="js/contenido.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
