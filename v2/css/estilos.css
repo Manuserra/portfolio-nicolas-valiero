@@ -101,7 +101,7 @@ main:focus { outline: none; }
   @supports (height: 1svh) { .covers { min-height: calc(100svh - var(--bar)); } }
 }
 .cover { display: block; }
-.cover-img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--veil); }
+.cover-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--veil); }
 @media (min-width: 1024px) {
   /* Las 4 portadas caben en la pantalla con su pie */
   .cover-img { max-height: calc(100vh - 3 * var(--bar) - 4em); }
