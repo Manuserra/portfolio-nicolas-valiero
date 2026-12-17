@@ -292,5 +292,5 @@ window.CONTENIDO = {
   },
 
   // Series desplegables: clave -> nº de fotos ocultas (aparece en "Ver serie completa · +N")
-  desplegables: {"01": 3, "02": 9, "03": 4, "04": 6, "Det": 6, "Itm": 4, "Nat": 4}
+  desplegables: {"01": 2, "04": 7, "02": 9, "03": 5, "Det": 5, "Itm": 5, "Nat": 5, "Nor": 1}
 };

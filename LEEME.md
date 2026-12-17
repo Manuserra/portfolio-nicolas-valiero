@@ -33,12 +33,11 @@ portfolio-proyecto/
 - **Cambiar un texto:** busca la clave en `js/contenido.js` y edítala en `"es"` y en `"en"`. Si no la encuentras, busca el texto en `index.html` para ver qué clave `{{t.…}}` usa.
 - **Añadir una foto:**
   1. Copia la foto en `img/`.
-  2. Añade en `index.html`, dentro de la serie que toque:
-     `<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/NOMBRE.jpg" alt="Descripción" loading="lazy" class="ph ph-34"></button>`
-     Formato de la foto: `ph-34` (vertical 3:4), `ph-23` (vertical 2:3) o `ph-32` (horizontal 3:2, a todo el ancho).
-     Las filas de fotos son `<div class="grid g4">` (2 columnas en móvil, 4 en escritorio), `grid g3` (1 → 3) o `grid g2` (2).
-  3. Si la foto va dentro de un `<sc-if>`, suma 1 al número de esa serie en `desplegables` (en `contenido.js`).
-- **Nueva serie desplegable:** envuelve las fotos ocultas en `<sc-if value="{{showXX}}" hint-placeholder-val="{{ false }}">`. Añade un botón `<button type="button" data-act="tXX">{{lXX}}</button>` y la entrada `"XX": N` en `desplegables`.
+  2. Añádela en `index.html`, dentro del `<div class="grid series">` de la serie que toque:
+     `<button type="button" data-zoom aria-label="{{t.enlarge}}" class="zoom"><img src="img/NOMBRE.jpg" alt="Descripción" loading="lazy" class="ph"></button>`
+     Si la foto es horizontal, usa `class="zoom wide"`: ocupará 2 columnas con el mismo alto que una vertical.
+  3. Todas las series siguen el mismo patrón: **4 fotos verticales a la vista** y el resto dentro de `<sc-if>`. Si la foto va dentro del `<sc-if>`, suma 1 al número de esa serie en `desplegables` (en `contenido.js`).
+- **Nueva serie:** copia el bloque de una serie existente (`<div class="grid series">` con sus 4 fotos, el `<sc-if value="{{showXX}}" hint-placeholder-val="{{ false }}">` con el resto y el botón `<button type="button" data-act="tXX" class="btn-more">{{lXX}}</button>`), cambia `XX` por una clave nueva y añade `"XX": N` en `desplegables`.
 - **Colores y tipografía:** fondo `#F3F1EC`, texto `#111111`, gris `#5E5A54`, líneas `#C9C4BA`. Tipografías: Cormorant Garamond y IBM Plex Mono, ambas de Google Fonts. Todo está en las variables de `:root`, al principio de `css/estilos.css`.
 
 ## Diseño adaptable (responsive)
