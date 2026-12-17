@@ -307,7 +307,7 @@ window.V2 = {
     "es": "2018 — 2023",
     "en": "2018 — 2023"
    },
-   "portada": "i24.jpg",
+   "portada": "i1.jpg",
    "antetitulo": "k30",
    "texto": "k31",
    "ficha": [
@@ -381,7 +381,7 @@ window.V2 = {
     "es": "2018 — 2023",
     "en": "2018 — 2023"
    },
-   "portada": "n11.jpg",
+   "portada": "n2.jpg",
    "antetitulo": "k34",
    "texto": "k35",
    "ficha": [
@@ -451,7 +451,7 @@ window.V2 = {
     "es": "2021",
     "en": "2021"
    },
-   "portada": "nw_N7.jpg",
+   "portada": "nw_N3.jpg",
    "antetitulo": "n1",
    "texto": "n2",
    "ficha": [
