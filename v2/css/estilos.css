@@ -77,13 +77,24 @@ main:focus { outline: none; }
 .top {
   position: sticky; top: 0; z-index: 20;
   height: var(--bar);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
   gap: var(--sp-4);
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   background: var(--paper);
 }
-.top-nav { display: flex; align-items: center; }
-.lang { min-width: 48px; margin-left: var(--sp-5); justify-content: flex-end; color: var(--mute); }
+.top-l { justify-self: start; display: flex; }
+/* Pantallas muy estrechas: el nombre se centra en el hueco libre para no tocar el menú */
+@media (max-width: 359px) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .top-name { justify-self: center; }
+  .back svg { width: 28px; }
+  .back { min-width: 32px; }
+}
+.top-nav { justify-self: end; display: flex; align-items: center; }
+.back { min-width: 48px; }
+.back svg { display: block; }
+.lang { color: var(--mute); }
+@media (hover: hover) { .lang:hover { color: var(--ink); } }
 
 /* ---------- Trabajos (portada) ---------- */
 .covers {
@@ -107,8 +118,7 @@ main:focus { outline: none; }
   .cover-img { max-height: calc(100vh - 3 * var(--bar) - 4em); }
   @supports (height: 1svh) { .cover-img { max-height: calc(100svh - 3 * var(--bar) - 4em); } }
 }
-.cover-cap { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-3); padding-top: var(--sp-3); }
-.cover-cap .anio { grid-column: 2; }
+.cover-cap { padding-top: var(--sp-3); text-align: center; }
 .cover, .cover-img { transition: opacity .35s ease; }
 @media (hover: hover) {
   .covers:has(.cover:hover) .cover:not(:hover) { opacity: 0.25; }
@@ -152,10 +162,8 @@ body.is-gallery { overflow: hidden; }
 .bar-c { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (min-width: 900px) { .count { min-width: 4.5em; } }
-.bar .serie { display: none; }
 .bar .pn { display: none; }
 @media (min-width: 900px) {
-  .bar .serie { display: inline; }
   .bar .pn { display: inline-flex; }
 }
 

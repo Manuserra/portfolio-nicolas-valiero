@@ -38,13 +38,17 @@
   // ---------- Cabecera ----------
   function cabecera(r) {
     const enInfo = r.vista === 'info';
-    const otro = lang === 'es' ? 'en' : 'es';
+    const dentro = r.vista === 'galeria' || r.vista === 'todo';
+    // Flecha fina para volver a Trabajo desde un proyecto
+    const atras = dentro
+      ? `<a class="t back" href="#/" aria-label="${esc(U('volver'))}"><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M40 5H1M5.5 0.5L1 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>`
+      : '';
     top.innerHTML =
-      `<a class="t" href="#/">Nicolás Valiero</a>
+      `<div class="top-l">${atras}</div>
+       <a class="t top-name" href="#/">Nicolás Valiero</a>
        <nav class="top-nav" aria-label="${esc(U('galeria'))}">
          <a class="t${enInfo ? '' : ' is-on'}" href="#/"${enInfo ? '' : ' aria-current="page"'}>${esc(U('trabajo'))}</a><span aria-hidden="true">,&nbsp;</span>
          <a class="t${enInfo ? ' is-on' : ''}" href="#/info"${enInfo ? ' aria-current="page"' : ''}>${esc(U('info'))}</a>
-         <button type="button" class="t lang" data-lang="${otro}" lang="${otro}" aria-label="${otro === 'en' ? 'English' : 'Español'}">${otro.toUpperCase()}</button>
        </nav>`;
   }
 
@@ -54,7 +58,7 @@
       <ol class="covers">${D.proyectos.map((p, i) => `
         <li><a class="cover" href="#/${p.slug}">
           <img class="cover-img" src="${IMG}${p.portada}" alt="">
-          <p class="cover-cap"><span class="mute">${p.num}</span><span class="cap-title"><i>${esc(p.titulo)}</i></span><span class="anio mute">${esc(p.anio[lang])}</span></p>
+          <p class="cover-cap"><i class="cap-title">${esc(p.titulo)}</i></p>
         </a></li>`).join('')}
       </ol>`;
   }
@@ -70,7 +74,7 @@
       </div>
       <div class="bar">
         <div class="bar-l"><span class="count" aria-live="polite"></span><a class="t" href="#/${p.slug}/todo">${esc(U('verTodo'))}</a></div>
-        <p class="bar-c"><i>${esc(p.titulo)}</i><span class="serie mute"></span></p>
+        <p class="bar-c"><i>${esc(p.titulo)}</i></p>
         <div class="bar-r">
           <button type="button" class="t" data-info aria-haspopup="dialog">${esc(U('masInfo'))}</button>
           <button type="button" class="t pn" data-go="-1">${esc(U('anterior'))}</button>
@@ -91,8 +95,6 @@
     shot.alt = im.alt;
     shot.src = IMG + im.src;
     vista.querySelector('.count').textContent = n + ' / ' + total;
-    const sub = im.detalle ? T(im.detalle) : (im.serie ? T(im.serie) : '');
-    vista.querySelector('.serie').textContent = sub ? ', ' + sub : '';
     history.replaceState(null, '', '#/' + p.slug + '/' + n);
     // Precarga las vecinas para que el paso sea instantáneo
     [n, n - 2].forEach((i) => { const v = p.imagenes[(i + total) % total]; if (v) new Image().src = IMG + v.src; });
@@ -167,6 +169,9 @@
           <li><a href="https://instagram.com/_monasterio_" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
         <p class="mute">${esc(T('available'))}</p>`)}
+      <section class="row"><div class="val">
+        <button type="button" class="t lang" data-lang="${lang === 'es' ? 'en' : 'es'}" lang="${lang === 'es' ? 'en' : 'es'}">${lang === 'es' ? 'Read in English' : 'Leer en español'}</button>
+      </div></section>
     </div>`;
   }
 
