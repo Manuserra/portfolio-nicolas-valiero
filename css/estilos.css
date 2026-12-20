@@ -655,7 +655,12 @@ html.lb-abierto { overflow: hidden; }
 /* Variante ?titulo=2: aperturas de proyecto sin etiqueta (número y años) sobre el título.
    Sin la etiqueta, la columna de texto se alinea arriba con el título. */
 html.titulo-2 .proj-title .eyebrow { display: none; }
-@media (min-width: 960px) { html.titulo-2 .proj-head { align-items: start; } }
+@media (min-width: 960px) {
+  html.titulo-2 .proj-head { align-items: start; }
+  /* Se recorta el aire sobre las mayúsculas del título y del párrafo: así la parte de arriba
+     de las mayúsculas de los dos queda a la misma altura (Chrome y Safari; en Firefox, como antes) */
+  html.titulo-2 .proj-title .h3, html.titulo-2 .proj-text .lead { text-box: trim-start cap alphabetic; }
+}
 
 /* Variante ?titulo=2: el botón de las series lleva el número de fotos («… · +10 ↓», 26 caracteres) */
 html.titulo-2 .btn-more { min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m)); }
