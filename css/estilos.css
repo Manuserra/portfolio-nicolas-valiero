@@ -268,6 +268,20 @@ a { color: var(--ink); text-decoration: none; }
   align-items: last baseline;
 }
 .hero-caption { text-align: right; --fs: var(--fs-label-xs); opacity: 0.85; }
+/* Desde 1024 px el nombre va en una sola línea y cruza el corte entre las dos fotos.
+   Por debajo sigue en dos líneas (en una chocaría con el crédito). Si en algún caso
+   no cupiera, el nombre pasa a dos líneas solo, en lugar de superponerse. */
+@media (min-width: 1024px) {
+  .hero-br { display: none; }
+  /* En una línea el nombre tiene tope de 248 px, para que quepa junto al crédito
+     también en pantallas grandes, donde el contenido llega hasta 1920 px */
+  .hero-title { --fs: clamp(60px, min(11vw, 21vh), 248px); }
+  @supports (height: 1svh) { .hero-title { --fs: clamp(60px, min(11vw, 21svh), 248px); } }
+}
+/* Variante para comparar con el cliente: la dirección con ?titulo=2 muestra el nombre
+   en dos líneas también en escritorio, como era antes. Borrar cuando se elija una opción. */
+html.titulo-2 .hero-br { display: inline; }
+html.titulo-2 .hero-title { --fs: var(--fs-hero); }
 @media (max-width: 767px) {
   .hero-copy { flex-direction: column; align-items: stretch; }
   .hero-caption { margin-top: var(--sp-2); }

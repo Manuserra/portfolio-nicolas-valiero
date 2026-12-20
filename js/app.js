@@ -14,6 +14,8 @@
 // ============================================================
 (function () {
   const C = window.CONTENIDO;
+  // Variante para comparar con el cliente: ?titulo=2 pone el nombre de la portada en dos líneas
+  if (new URLSearchParams(location.search).get('titulo') === '2') document.documentElement.classList.add('titulo-2');
   const state = { lang: 'es', abiertos: {} };
   const TPL = document.getElementById('plantilla').innerHTML;
   const root = document.getElementById('app');
