@@ -510,9 +510,9 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
   min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
   background: transparent; border: 1px solid var(--ink); color: var(--ink);
   --fs: var(--fs-label); cursor: pointer;
-  /* Ancho fijo: el del texto más largo («Ver serie completa · +10 ↓», 26 caracteres de
+  /* Ancho fijo: el del texto más largo («Ver serie completa ↓», 20 caracteres de
      letra monoespaciada + su espaciado). Al abrir o cerrar solo cambia el texto, centrado. */
-  min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m));
+  min-width: calc(20.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m));
   text-align: center; white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) { .btn-more:hover { background: var(--ink); color: var(--ground); } }
@@ -630,3 +630,6 @@ html.lb-abierto { overflow: hidden; }
    Sin la etiqueta, la columna de texto se alinea arriba con el título. */
 html.titulo-2 .proj-title .eyebrow { display: none; }
 @media (min-width: 960px) { html.titulo-2 .proj-head { align-items: start; } }
+
+/* Variante ?titulo=2: el botón de las series lleva el número de fotos («… · +10 ↓», 26 caracteres) */
+html.titulo-2 .btn-more { min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m)); }

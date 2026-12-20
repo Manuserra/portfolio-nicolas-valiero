@@ -43,7 +43,10 @@
     }
     return v;
   }
-  const etiquetaSerie = (k, t) => (state.abiertos[k] ? t.less : t.more + ' · +' + C.desplegables[k] + ' ↓');
+  // Link principal: «Ver serie completa ↓». Variante ?titulo=2: con el número de fotos que faltan.
+  const conCuenta = document.documentElement.classList.contains('titulo-2');
+  const etiquetaSerie = (k, t) => (state.abiertos[k] ? t.less
+    : t.more + (conCuenta ? ' · +' + C.desplegables[k] : '') + ' ↓');
   const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const dialogo = () => root.querySelector('.lb');
