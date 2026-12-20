@@ -49,6 +49,7 @@ portfolio-proyecto/
 - No hay estilos en línea en `index.html`: cada elemento tiene una clase y todo el diseño vive en `css/estilos.css`, escrito pensando primero en el móvil.
 - Los tamaños de texto y los espacios son fluidos (`clamp()`): crecen y encogen con la ventana. A 1440 px dan el diseño original; por debajo se reducen hasta un mínimo legible y por encima siguen creciendo hasta pantallas 4K.
 - Espaciado en rejilla de 8 px: todos los márgenes salen de la escala `--sp-1` … `--sp-10` de `:root` (no escribas píxeles sueltos) y se redondean a 8 px aunque sean fluidos. Los interlineados se redondean a 4 px: cada texto define `--fs` (tamaño) y `--lh` (proporción) en vez de `font-size` y `line-height`.
+- Botones en tres tamaños (`--btn-s/m/l` en `:root`): S 40 px (Contactar de la cabecera), M 48 px (Ver serie completa, CTA en móvil, idioma y flechas del visor) y L 56 px (Ver trabajo y Contactar desde 1024 px). Todos usan `--fs-label`, salvo la cabecera, que sigue el tamaño del menú. El ancho lo da el texto.
 - El contenido llega hasta 1920 px de ancho; la portada ocupa siempre la ventana entera.
 - Puntos de corte: 600, 640, 768, 900, 960 y 1024 px. Hay un ajuste propio para móviles en horizontal.
 - Revisado sin scroll horizontal de 320 a 3440 px, en español y en inglés.

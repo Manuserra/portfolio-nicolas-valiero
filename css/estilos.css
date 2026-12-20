@@ -64,6 +64,12 @@
   --fs-email: clamp(22px, 4.45vw, 104px);                     /* 64 */
   --fs-hero: clamp(60px, min(11vw, 21vh), 300px);             /* 158 */
 
+  /* Botones: escala de tres tamaños, alto y padding en rejilla de 8 px.
+     El ancho lo da el texto. S = compacto (cabecera), M = por defecto, L = CTA principal en escritorio. */
+  --btn-s: 40px;  --btn-pad-s: 16px;
+  --btn-m: 48px;  --btn-pad-m: 24px;   /* 48 = zona táctil recomendada */
+  --btn-l: 56px;  --btn-pad-l: 32px;
+
   /* Movimiento (Emil Kowalski): curva ease-out fuerte y tiempos cortos */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-press: 160ms;      /* respuesta al pulsar */
@@ -211,14 +217,14 @@ a { color: var(--ink); text-decoration: none; }
   --fs: var(--fs-label-xs);
 }
 .site-nav a { display: inline-flex; align-items: center; min-height: 48px; }
-.site-nav .nav-cta { min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--ground); }
+.site-nav .nav-cta { min-height: var(--btn-s); padding: 0 var(--btn-pad-s); border: 1px solid var(--ground); }
 @media (max-width: 379px) {
   .site-nav { letter-spacing: 0.03em; }
   .site-nav .nav-cta { padding: 0 var(--sp-2); }
 }
 .lang { grid-area: lang; display: inline-flex; align-items: center; gap: 0; margin-right: calc(-1 * var(--sp-2)); }
 .lang-btn {
-  min-width: 48px; min-height: 48px; padding: 0 var(--sp-2);
+  min-width: var(--btn-m); min-height: var(--btn-m); padding: 0 var(--sp-2);
   background: transparent; border: 0; color: var(--ground);
   font-family: var(--mono); --fs: var(--fs-label); letter-spacing: 0.08em;
   cursor: pointer; opacity: 0.6; text-decoration: none;
@@ -233,7 +239,6 @@ a { color: var(--ink); text-decoration: none; }
     padding: var(--sp-5) 0;
   }
   .site-nav { justify-content: flex-end; gap: var(--sp-5); }
-  .site-nav .nav-cta { padding: 0 var(--sp-4); }
 }
 @media (min-width: 1024px) { .site-nav { --fs: var(--fs-label); } }
 
@@ -255,11 +260,10 @@ a { color: var(--ink); text-decoration: none; }
 .cta-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); --fs: var(--fs-label); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 var(--sp-5);
+  min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
   border: 1px solid var(--ink);
 }
-@media (min-width: 1024px) { .btn { min-height: 56px; } }
-@media (min-width: 1920px) { .btn { min-height: 64px; } }
+@media (min-width: 1024px) { .btn { min-height: var(--btn-l); padding: 0 var(--btn-pad-l); } }
 .btn-solid { background: var(--ink); color: var(--ground); }
 @media (hover: hover) and (pointer: fine) {
   .btn-solid:hover { background: transparent; color: var(--ink); }
@@ -415,9 +419,9 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
 
 .more { margin: var(--gap) 0 var(--sp-9); }
 .btn-more {
-  min-height: 48px; padding: 0 var(--sp-5);
+  min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
   background: transparent; border: 1px solid var(--ink); color: var(--ink);
-  --fs: var(--fs-label-sm); cursor: pointer;
+  --fs: var(--fs-label); cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) { .btn-more:hover { background: var(--ink); color: var(--ground); } }
 
@@ -506,7 +510,7 @@ html.lb-abierto { overflow: hidden; }
 .lb-img.is-dragging { transition: none; }        /* mientras el dedo está apoyado, la foto lo sigue 1:1 */
 @starting-style { .lb[open] .lb-img { transform: scale(0.97); } }
 .lb-btn {
-  position: absolute; width: 48px; height: 48px;
+  position: absolute; width: var(--btn-m); height: var(--btn-m);
   display: flex; align-items: center; justify-content: center;
   background: transparent; border: 1px solid rgba(243, 241, 236, 0.5); color: var(--ground); cursor: pointer;
 }
