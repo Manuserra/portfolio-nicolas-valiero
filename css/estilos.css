@@ -535,7 +535,11 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
   gap: var(--sp-5) var(--sp-7);
   padding: var(--sp-10) 0 0;
 }
-@media (min-width: 900px) { .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } }
+/* Desde 960 px la frase empieza en la mitad, en el mismo eje que el resto de la página,
+   y la etiqueta comparte línea base con su primera línea */
+@media (min-width: 960px) {
+  .approach { grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-col)); column-gap: var(--sp-6); align-items: first baseline; }
+}
 .approach-label { --fs: var(--fs-label); }
 .approach-statement { max-width: 34ch; --fs: var(--fs-statement); --lh: 1.2; font-weight: 300; }
 .approach-body { margin-top: var(--sp-6); max-width: 58ch; --fs: var(--fs-body); --lh: 1.5; color: var(--grey-dark); }
@@ -547,7 +551,25 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
   border-bottom: 1px solid var(--ink);
 }
 @media (min-width: 640px) { .profile { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .profile { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Desde 1024 px: cuatro cuartos. Especialidades ocupa la mitad izquierda en dos columnas;
+   Formación e Idiomas, los dos cuartos de la derecha (empiezan en la mitad, como el resto).
+   Las columnas se abren (display: contents) para que etiquetas y contenidos sean celdas de
+   la misma rejilla: las etiquetas en una fila y la primera línea de cada columna en otra,
+   cada fila con su línea base compartida. */
+@media (min-width: 1024px) {
+  .profile {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "l-esp l-esp l-edu l-lang" "c-esp c-esp c-edu c-lang";
+    column-gap: var(--sp-6); row-gap: 0;
+    align-items: first baseline;
+  }
+  .prof-col { display: contents; }
+  .prof-esp > .col-label { grid-area: l-esp; }  .prof-esp > .list { grid-area: c-esp; }
+  .prof-edu > .col-label { grid-area: l-edu; }  .prof-edu > .edu-list { grid-area: c-edu; }
+  .prof-lang > .col-label { grid-area: l-lang; } .prof-lang > .list { grid-area: c-lang; }
+  .list--2 { columns: 2; column-gap: var(--sp-6); }
+  .list--2 li { break-inside: avoid; }
+}
 .col-label { margin-bottom: var(--sp-5); --fs: var(--fs-label); }
 .list { padding: 0; list-style: none; --fs: var(--fs-list); --lh: 1.7; }
 .lvl { --fs: var(--fs-label); color: var(--grey); }
