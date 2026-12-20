@@ -62,6 +62,7 @@
       `<div class="extra" id="extra-${k}"${state.abiertos[k] ? '' : ' hidden'}>${inner}</div>`);
     h = h.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => { const x = get(V, p); return typeof x === 'function' ? '' : esc(x ?? ''); });
     root.innerHTML = h;
+    enlazarArrobas(root);
     document.documentElement.lang = state.lang;
     // Botones de serie: estado accesible
     for (const k of Object.keys(C.desplegables)) {
@@ -70,6 +71,38 @@
     }
     iniciarVisor();
     iniciarCabecera();
+  }
+
+  // Cada @usuario de Instagram que aparece en los textos es un enlace a su perfil.
+  // Todos los enlaces externos se abren en una pestaña nueva.
+  function enlazarArrobas(raiz) {
+    const arroba = /(^|[^\w.@])@([A-Za-z0-9._]*[A-Za-z0-9_])/g;      // no toca los correos (x@dominio)
+    const andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest('a, script, style, template') || !n.nodeValue.includes('@')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodos = [];
+    while (andar.nextNode()) nodos.push(andar.currentNode);
+    for (const n of nodos) {
+      const txt = n.nodeValue;
+      if (!arroba.test(txt)) continue;
+      arroba.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let ultimo = 0, m;
+      while ((m = arroba.exec(txt))) {
+        const ini = m.index + m[1].length;
+        frag.append(txt.slice(ultimo, ini));
+        const a = document.createElement('a');
+        a.href = 'https://instagram.com/' + m[2];
+        a.className = 'ext-link';
+        a.textContent = '@' + m[2];
+        frag.append(a);
+        ultimo = ini + 1 + m[2].length;
+      }
+      frag.append(txt.slice(ultimo));
+      n.replaceWith(frag);
+    }
+    raiz.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   }
 
   function cambiarIdioma(lang) {
