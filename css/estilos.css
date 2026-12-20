@@ -290,7 +290,9 @@ html.titulo-2 .hero-title { --fs: var(--fs-hero); }
 
 /* ---------- Presentación ---------- */
 .intro {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: flex-end;            /* respaldo para navegadores sin «last baseline» */
+  align-items: last baseline;       /* los botones se apoyan en la línea base de la última línea del texto */
   gap: var(--sp-6) var(--sp-7);
   padding: var(--sp-8) 0;
 }
@@ -298,6 +300,18 @@ html.titulo-2 .hero-title { --fs: var(--fs-hero); }
 .role { --fs: var(--fs-label-lg); letter-spacing: 0.06em; }
 .intro-text { margin-top: var(--sp-4); max-width: 36ch; --fs: var(--fs-lead-xl); --lh: 1.3; font-style: italic; font-weight: 300; }
 .cta-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); --fs: var(--fs-label); }
+.intro-link { display: none; }
+
+/* ---------- Versión 2 para comparar con el cliente (?titulo=2) ----------
+   Presentación sin botones: la declaración en redonda y más grande, y un único enlace
+   discreto debajo. Borrar este bloque (y .intro-link en index.html) cuando se elija. */
+html.titulo-2 .cta-row { display: none; }
+html.titulo-2 .intro-text { font-style: normal; --fs: var(--fs-statement); --lh: 1.2; max-width: 30ch; }
+html.titulo-2 .intro-link {
+  display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--sp-5);
+  font-family: var(--mono); --fs: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px;
+}
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
