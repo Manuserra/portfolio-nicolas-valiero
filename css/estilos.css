@@ -510,6 +510,10 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
   min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
   background: transparent; border: 1px solid var(--ink); color: var(--ink);
   --fs: var(--fs-label); cursor: pointer;
+  /* Ancho fijo: el del texto más largo («Ver serie completa · +10 ↓», 26 caracteres de
+     letra monoespaciada + su espaciado). Al abrir o cerrar solo cambia el texto, centrado. */
+  min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m));
+  text-align: center; white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) { .btn-more:hover { background: var(--ink); color: var(--ground); } }
 
