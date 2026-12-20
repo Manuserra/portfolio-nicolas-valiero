@@ -382,15 +382,29 @@ html.titulo-2 .intro-link {
 .idx-desc { grid-area: desc; align-self: start; --fs: var(--fs-label-sm); letter-spacing: 0.06em; color: var(--grey); }
 .idx-arrow { display: none; --fs: var(--fs-label-lg); }
 @media (min-width: 900px) {
+  /* Opción A (link principal): la descripción empieza en la mitad, en el mismo eje que
+     Experiencia y la columna de texto de los proyectos; la flecha va al final de esa columna. */
   .idx-row {
-    grid-template-columns: clamp(32px, 2.8vw, 64px) 72px minmax(0, 1fr) minmax(0, clamp(280px, 23.6vw, 520px)) auto;
-    grid-template-areas: "num thumb name desc arrow";
+    --thumb: 96px;
+    grid-template-columns: clamp(32px, 2.8vw, 64px) var(--thumb) minmax(0, 1fr) minmax(0, var(--text-col));
+    grid-template-areas: "num thumb name desc";
     column-gap: var(--sp-5);
   }
   .idx-name, .idx-desc { align-self: center; }
-  .idx-arrow { display: block; grid-area: arrow; }
+  .idx-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--sp-6); }
+  .idx-arrow { display: block; grid-area: desc; justify-self: end; align-self: center; }
 }
-@media (min-width: 1920px) { .idx-row { grid-template-columns: clamp(32px, 2.8vw, 64px) 96px minmax(0, 1fr) minmax(0, clamp(280px, 23.6vw, 520px)) auto; } }
+@media (min-width: 1920px) { .idx-row { --thumb: 120px; } }
+/* Opción B (?titulo=2): la descripción se apoya en la flecha, a 32 px fijos de ella,
+   y ocupa lo que mida, siempre en una línea. */
+@media (min-width: 900px) {
+  html.titulo-2 .idx-row {
+    grid-template-columns: clamp(32px, 2.8vw, 64px) var(--thumb) minmax(0, 1fr) auto auto;
+    grid-template-areas: "num thumb name desc arrow";
+  }
+  html.titulo-2 .idx-desc { padding-right: 0; margin-right: calc(32px - var(--sp-5)); }
+  html.titulo-2 .idx-arrow { grid-area: arrow; }
+}
 @media (hover: hover) and (pointer: fine) {
   .idx-row .idx-thumb { transition: opacity var(--dur-hover) ease; }
   .idx-row:hover .idx-thumb { opacity: 0.85; }
