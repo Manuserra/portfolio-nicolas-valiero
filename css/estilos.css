@@ -359,8 +359,19 @@ html.titulo-2 .intro-link {
   .job { grid-template-columns: clamp(120px, 9vw, 200px) minmax(0, 1fr); grid-template-areas: "dates firm" "dates desc"; align-items: baseline; }
 }
 @media (min-width: 960px) {
-  .job { grid-template-columns: clamp(120px, 9vw, 200px) minmax(0, 1fr) minmax(0, var(--text-col)); grid-template-areas: "dates firm desc"; }
-  .job-desc { margin-top: 0; }
+  /* Dos líneas base por fila: arriba fecha, empresa y puesto; abajo lugar y la primera
+     línea de la descripción. Las dos columnas se abren (display: contents) para que
+     cada texto sea una celda de la misma rejilla y comparta línea base con su vecino. */
+  .job {
+    grid-template-columns: clamp(120px, 9vw, 200px) minmax(0, 1fr) minmax(0, var(--text-col));
+    grid-template-areas: "dates firm title" ". place role";
+    row-gap: var(--sp-2);
+  }
+  .job-firmcol, .job-desc { display: contents; }
+  .job-firm { grid-area: firm; }
+  .job-title { grid-area: title; }
+  .job-place { grid-area: place; margin-top: 0; }
+  .job-role { grid-area: role; margin-top: 0; }
 }
 
 /* ---------- Índice de proyectos ---------- */
