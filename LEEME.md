@@ -56,9 +56,8 @@ portfolio-proyecto/
 
 ## Cabecera
 
-- Fija arriba durante todo el scroll (`.topbar`, fuera de la portada en `index.html`).
-- Sobre la portada es transparente, con un degradado oscuro detrás para que el texto beige se lea sobre cualquier foto. Fuera de la portada pasa a fondo beige y texto negro.
-- Al bajar se oculta; al subir reaparece (200 ms, solo `transform`). Al pulsar un enlace del menú se aparta para no tapar el título de la sección.
+- Siempre visible arriba (`.topbar`, `position: sticky`), con fondo beige y texto negro, igual en toda la página. Ocupa su propio espacio: la portada empieza debajo y nada pasa por detrás.
+- Compacta: 64 px en escritorio (una fila) y 96 px en móvil (dos filas de 48).
 - La sección que se está leyendo queda subrayada en el menú.
 - «Contactar» es un enlace más y el idioma es un único botón que muestra el otro idioma («EN» o «ES»).
 - La línea inferior va de margen a margen del contenido, alineada con la retícula.

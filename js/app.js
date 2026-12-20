@@ -76,56 +76,39 @@
     if (b) b.focus({ preventScroll: true });
   }
 
-  // ---------- Cabecera fija ----------
-  // Sobre la portada: transparente, con un degradado que asegura el contraste del texto blanco.
-  // Fuera de la portada: fondo beige; se oculta al bajar y reaparece al subir.
-  // La sección que se está leyendo queda marcada en el menú.
-  const cab = { ultimoY: 0, forzarOculta: 0, seccion: null };
+  // ---------- Cabecera ----------
+  // Siempre visible (sticky en el CSS). Aquí solo se mide su alto (--topbar-h, para la portada
+  // y las anclas) y se marca en el menú la sección que se está leyendo.
+  const cab = { seccion: null, ro: null };
   function iniciarCabecera() {
     const bar = document.getElementById('topbar');
     const fijarAlto = () => document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
     fijarAlto();
-    if (!cab.ro) { cab.ro = new ResizeObserver(fijarAlto); }
+    if (!cab.ro) cab.ro = new ResizeObserver(fijarAlto);
     cab.ro.disconnect(); cab.ro.observe(bar);
-    // Al pulsar un enlace del menú, la cabecera se aparta para no tapar el título de la sección
-    bar.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => { cab.forzarOculta = Date.now() + 1200; }));
-    bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
     cab.seccion = null;
-    actualizarCabecera();
+    marcarSeccion();
   }
-  function actualizarCabecera() {
+  // La sección activa es la última cuyo comienzo ya pasó la mitad de la pantalla
+  function marcarSeccion() {
     const bar = document.getElementById('topbar');
-    const hero = document.getElementById('inicio');
-    if (!bar || !hero) return;
-    const y = window.scrollY;
-    const sobrePortada = hero.getBoundingClientRect().bottom > bar.offsetHeight;
-    bar.classList.toggle('is-solid', !sobrePortada);
-    let oculta = bar.classList.contains('is-hidden');
-    if (sobrePortada) oculta = false;
-    else if (Date.now() < cab.forzarOculta) oculta = true;
-    else if (y > cab.ultimoY + 4) oculta = true;           // bajando
-    else if (y < cab.ultimoY - 4) oculta = false;          // subiendo
-    if (bar.contains(document.activeElement)) oculta = false;
-    bar.classList.toggle('is-hidden', oculta);
-    if (Math.abs(y - cab.ultimoY) > 4) cab.ultimoY = y;
-    // Sección activa: la última cuyo comienzo ya pasó la mitad de la pantalla
+    if (!bar) return;
     const mitad = window.innerHeight / 2;
     let actual = '';
     for (const [id, sec] of [['experiencia', 'experiencia'], ['trabajo', 'trabajo'], ['enfoque', 'enfoque'], ['perfil', 'enfoque'], ['contacto', 'contacto']]) {
       const el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= mitad) actual = sec;
     }
-    if (actual !== cab.seccion) {
-      cab.seccion = actual;
-      bar.querySelectorAll('[data-sec]').forEach((a) => {
-        const on = a.dataset.sec === actual;
-        a.classList.toggle('is-current', on);
-        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      });
-    }
+    if (actual === cab.seccion) return;
+    cab.seccion = actual;
+    bar.querySelectorAll('[data-sec]').forEach((a) => {
+      const on = a.dataset.sec === actual;
+      a.classList.toggle('is-current', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
   }
-  // Los eventos de scroll ya llegan como mucho una vez por fotograma; el trabajo es mínimo (una medición)
-  window.addEventListener('scroll', actualizarCabecera, { passive: true });
+  // Los eventos de scroll ya llegan como mucho una vez por fotograma; el trabajo es mínimo
+  window.addEventListener('scroll', marcarSeccion, { passive: true });
 
   // ---------- «Ver serie completa» / «Ver menos» ----------
   function alternarSerie(k) {

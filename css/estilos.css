@@ -126,7 +126,7 @@ button { font-family: inherit; letter-spacing: inherit; text-transform: inherit;
 a { color: var(--ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { a:hover { color: var(--grey); } }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-[id] { scroll-margin-top: var(--sp-4); }
+[id] { scroll-margin-top: calc(var(--topbar-h, 64px) + var(--sp-4)); }
 
 /* Etiquetas en IBM Plex Mono */
 .site-header, .hero-kicker, .hero-caption, .role, .cta-row, .sec-num, .job-dates, .job-place, .job-title,
@@ -162,20 +162,20 @@ a { color: var(--ink); text-decoration: none; }
   position: relative;
   /* Ocupa todo el ancho de la ventana aunque esté dentro de .wrap */
   margin-inline: calc(50% - 50vw);
-  height: clamp(560px, 92vh, 860px);
+  height: clamp(480px, calc(100vh - var(--topbar-h, 96px)), 860px);
   overflow: hidden;
   background: var(--ink);
   color: var(--ground);
 }
-@supports (height: 1svh) { .hero { height: clamp(560px, 92svh, 860px); } }
+@supports (height: 1svh) { .hero { height: clamp(480px, calc(100svh - var(--topbar-h, 96px)), 860px); } }
 @media (min-width: 768px) {
-  .hero { height: max(600px, min(62vw, 100vh)); }
-  @supports (height: 1svh) { .hero { height: max(600px, min(62vw, 100svh)); } }
+  .hero { height: max(560px, min(62vw, calc(100vh - var(--topbar-h, 64px)))); }
+  @supports (height: 1svh) { .hero { height: max(560px, min(62vw, calc(100svh - var(--topbar-h, 64px)))); } }
 }
 /* Pantallas bajas (móvil en horizontal): la portada se adapta a su contenido */
 @media (orientation: landscape) and (max-height: 540px) {
-  .hero, .hero-inner { height: auto; min-height: 100vh; }
-  @supports (height: 1svh) { .hero, .hero-inner { min-height: 100svh; } }
+  .hero, .hero-inner { height: auto; min-height: calc(100vh - var(--topbar-h, 64px)); }
+  @supports (height: 1svh) { .hero, .hero-inner { min-height: calc(100svh - var(--topbar-h, 64px)); } }
   .hero-copy { padding-top: var(--sp-6); }
 }
 .hero-media { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -190,32 +190,16 @@ a { color: var(--ink); text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: var(--topbar-h, 112px);   /* hueco de la cabecera fija */
 }
 
-/* ---------- Cabecera fija ----------
-   Sobre la portada: transparente, texto beige y un degradado oscuro detrás para asegurar el contraste.
-   Fuera de la portada (.is-solid): fondo beige y texto negro. Al bajar se oculta (.is-hidden) y al subir
-   reaparece; solo se anima transform (200 ms, --ease-out). */
+/* ---------- Cabecera ----------
+   Una sola regla: siempre visible arriba, con fondo beige y texto negro, igual en toda la página.
+   Es sticky, así que ocupa su propio espacio: la portada empieza debajo y nada pasa por detrás. */
 .topbar {
-  position: fixed; inset: 0 0 auto 0; z-index: 900;
+  position: sticky; top: 0; z-index: 900;
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   padding-top: env(safe-area-inset-top);
-  color: var(--ground);
-  transition: transform var(--dur-modal) var(--ease-out), background-color var(--dur-modal) ease, color var(--dur-modal) ease;
-}
-.topbar::before {
-  content: ""; position: absolute; inset: 0 0 -48px 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(rgba(17, 17, 17, 0.5), rgba(17, 17, 17, 0.28) 55%, rgba(17, 17, 17, 0));
-  transition: opacity var(--dur-modal) ease;
-}
-.topbar.is-solid { background: var(--ground); color: var(--ink); }
-.topbar.is-solid::before { opacity: 0; }
-.topbar.is-hidden { transform: translateY(-100%); }
-@media (prefers-reduced-motion: reduce) {
-  /* Sin desplazamiento: aparece y desaparece con un fundido */
-  .topbar { transition: opacity var(--dur-modal) ease, background-color var(--dur-modal) ease, color var(--dur-modal) ease; }
-  .topbar.is-hidden { transform: none; opacity: 0; pointer-events: none; }
+  background: var(--ground); color: var(--ink);
 }
 
 /* En móvil: nombre + idioma arriba y secciones debajo; desde 768 px, todo en una línea.
@@ -226,15 +210,12 @@ a { color: var(--ink); text-decoration: none; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "brand lang" "nav nav";
-  grid-auto-rows: 48px;
+  grid-auto-rows: 48px;               /* móvil: dos filas de 48 = 96 px */
   align-items: center;
   column-gap: var(--sp-4);
-  padding: var(--sp-2) 0;
-  border-bottom: 1px solid rgba(243, 241, 236, 0.5);
-  transition: border-color var(--dur-modal) ease;
+  border-bottom: 1px solid var(--line);
   --fs: var(--fs-label);
 }
-.topbar.is-solid .site-header { border-bottom-color: var(--line); }
 .site-header a { color: inherit; }
 @media (hover: hover) and (pointer: fine) { .site-header a:hover { color: inherit; opacity: 0.6; } }
 .brand { grid-area: brand; font-weight: 500; }
@@ -263,7 +244,7 @@ a { color: var(--ink); text-decoration: none; }
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "brand nav lang";
     column-gap: var(--sp-5);
-    padding: var(--sp-5) 0;
+    padding: var(--sp-2) 0;           /* escritorio: 8 + 48 + 8 = 64 px */
   }
   .site-nav { justify-content: flex-end; gap: var(--sp-5); }
 }
