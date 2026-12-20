@@ -430,20 +430,25 @@ html.titulo-2 .intro-link {
 }
 .proj-head--rule { padding-top: var(--sp-8); border-top: 1px solid var(--ink); }
 @media (min-width: 960px) {
-  .proj-head { grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-col)); align-items: start; }
+  /* La etiqueta de la izquierda comparte línea base con la primera línea del párrafo */
+  .proj-head { grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-col)); align-items: first baseline; }
 }
 .eyebrow { margin-bottom: var(--sp-4); max-width: 48ch; --fs: var(--fs-label); color: var(--grey); }
 .h3-lg { --fs: var(--fs-h3-lg); --lh: 0.95; }
 .h3-sm { --fs: var(--fs-h3-sm); --lh: 0.95; }
 .lead { max-width: 52ch; --fs: var(--fs-body); --lh: 1.5; text-wrap: pretty; }
-.facts { margin-top: var(--sp-5); }
+.facts { margin-top: var(--sp-7); }
+/* Columna de etiquetas: 12 veces el cuerpo de la etiqueta, lo que mide la más larga
+   («MODELOS DE CAMISA»); igual en todos los proyectos para que los valores queden alineados. */
 .facts > div {
-  display: grid; grid-template-columns: clamp(84px, 7.64vw, 160px) minmax(0, 1fr);
+  display: grid; grid-template-columns: calc(var(--fs-label-xs) * 12) minmax(0, 1fr);
   align-items: baseline; gap: var(--sp-4);
   padding: var(--sp-3) 0; border-top: 1px solid var(--line);
 }
-.facts dt { --fs: var(--fs-label-xs); color: var(--grey); }
-.facts dd { --fs: var(--fs-dd); --lh: 1.4; }
+.facts dt { --fs: var(--fs-label-xs); color: var(--grey); white-space: nowrap; }
+/* En móvil la etiqueta va encima del valor, para que el valor use todo el ancho */
+@media (max-width: 599px) { .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } }
+.facts dd { --fs: var(--fs-dd); --lh: 1.4; text-wrap: pretty; }
 .credit { margin-top: var(--sp-4); --fs: var(--fs-label-sm); letter-spacing: 0.06em; color: var(--grey); }
 .ext-link { border-bottom: 1px solid currentColor; color: inherit; }
 
