@@ -379,7 +379,7 @@ window.V3 = {
     ],
     [
      "itmModelsL",
-     "=Hampton · Milano · Positano · Masai Mara · Kyoto · Formentera"
+     "=Hampton, Milano, Positano, Masai Mara, Kyoto, Formentera"
     ]
    ],
    "creditos": [

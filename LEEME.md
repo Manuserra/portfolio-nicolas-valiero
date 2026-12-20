@@ -54,6 +54,16 @@ portfolio-proyecto/
 - Puntos de corte: 600, 640, 768, 900, 960 y 1024 px. Hay un ajuste propio para móviles en horizontal.
 - Revisado sin scroll horizontal de 320 a 3440 px, en español y en inglés.
 
+## Tono de los textos
+
+- Primera persona y frases completas: «Diseñé la línea de lino de hombre de In the Middle…», no «Proyecto 02 · Diseñador freelance · Jefe de producción · …».
+- Nada de numeraciones decorativas («01 — Experiencia», «Proyecto 01», «Serie 01») ni etiquetas encima de los títulos.
+- Listas como lenguaje: «lino y gabardina», no «lino · gabardina». El punto medio solo separa dos créditos distintos en una misma línea.
+- Rangos de años con guion corto y sin espacios: «2018–2023».
+- Cada dato se dice una vez: el texto del proyecto cuenta qué hizo; la ficha (Rol, Material…) lo resume para quien escanea.
+- Los botones dicen lo que pasa: «Ver 3 fotos más», no «Ver serie completa · +3 ↓».
+- Los textos de `js/contenido.js` los comparten la v1, la v2 y la v3.
+
 ## Cabecera
 
 - Siempre visible arriba (`.topbar`, `position: sticky`). Arriba del todo, sobre la portada, es transparente con texto beige; en cuanto se hace scroll pasa a fondo beige y texto negro, así ningún texto de la portada pasa por detrás de un menú transparente. La portada sube por detrás de la barra y ocupa la pantalla completa.
