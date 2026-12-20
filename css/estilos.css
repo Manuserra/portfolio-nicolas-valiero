@@ -658,3 +658,8 @@ html.titulo-2 .proj-title .eyebrow { display: none; }
 
 /* Variante ?titulo=2: el botón de las series lleva el número de fotos («… · +10 ↓», 26 caracteres) */
 html.titulo-2 .btn-more { min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m)); }
+
+/* Variante ?titulo=2: Enfoque como estaba antes (frase a un cuarto del ancho) */
+@media (min-width: 960px) {
+  html.titulo-2 .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--sp-7); align-items: stretch; }
+}
