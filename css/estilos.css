@@ -111,7 +111,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   /* Menos movimiento, no cero: se quedan los fundidos, se quitan desplazamientos y escalas */
-  .btn:active, .btn-more:active, .lang-btn:active, .lb-btn:active, .nav-cta:active { transform: none; }
+  .btn:active, .btn-more:active, .lang-btn:active, .lb-btn:active { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   @starting-style { .extra.is-new > * { transform: none; } .lb[open] .lb-img { transform: none; } }
@@ -189,12 +189,40 @@ a { color: var(--ink); text-decoration: none; }
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
+  padding-top: var(--topbar-h, 112px);   /* hueco de la cabecera fija */
 }
 
-/* Cabecera: en móvil, nombre + idioma arriba y secciones debajo; desde 768 px, todo en una línea.
-   Cada fila mide 48 px (zona táctil cómoda y múltiplo de 8). */
+/* ---------- Cabecera fija ----------
+   Sobre la portada: transparente, texto beige y un degradado oscuro detrás para asegurar el contraste.
+   Fuera de la portada (.is-solid): fondo beige y texto negro. Al bajar se oculta (.is-hidden) y al subir
+   reaparece; solo se anima transform (200 ms, --ease-out). */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 900;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  padding-top: env(safe-area-inset-top);
+  color: var(--ground);
+  transition: transform var(--dur-modal) var(--ease-out), background-color var(--dur-modal) ease, color var(--dur-modal) ease;
+}
+.topbar::before {
+  content: ""; position: absolute; inset: 0 0 -48px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(17, 17, 17, 0.5), rgba(17, 17, 17, 0.28) 55%, rgba(17, 17, 17, 0));
+  transition: opacity var(--dur-modal) ease;
+}
+.topbar.is-solid { background: var(--ground); color: var(--ink); }
+.topbar.is-solid::before { opacity: 0; }
+.topbar.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  /* Sin desplazamiento: aparece y desaparece con un fundido */
+  .topbar { transition: opacity var(--dur-modal) ease, background-color var(--dur-modal) ease, color var(--dur-modal) ease; }
+  .topbar.is-hidden { transform: none; opacity: 0; pointer-events: none; }
+}
+
+/* En móvil: nombre + idioma arriba y secciones debajo; desde 768 px, todo en una línea.
+   Cada fila mide 48 px (zona táctil cómoda y múltiplo de 8). La línea inferior va de margen a margen
+   del contenido, alineada con la retícula de la página. */
 .site-header {
+  max-width: var(--max); margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "brand lang" "nav nav";
@@ -203,10 +231,12 @@ a { color: var(--ink); text-decoration: none; }
   column-gap: var(--sp-4);
   padding: var(--sp-2) 0;
   border-bottom: 1px solid rgba(243, 241, 236, 0.5);
+  transition: border-color var(--dur-modal) ease;
   --fs: var(--fs-label);
 }
-.site-header a { color: var(--ground); }
-@media (hover: hover) and (pointer: fine) { .site-header a:hover { color: var(--ground); opacity: 0.7; } }
+.topbar.is-solid .site-header { border-bottom-color: var(--line); }
+.site-header a { color: inherit; }
+@media (hover: hover) and (pointer: fine) { .site-header a:hover { color: inherit; opacity: 0.6; } }
 .brand { grid-area: brand; font-weight: 500; }
 .site-nav {
   grid-area: nav;
@@ -216,21 +246,18 @@ a { color: var(--ink); text-decoration: none; }
   gap: var(--sp-2);
   --fs: var(--fs-label-xs);
 }
-.site-nav a { display: inline-flex; align-items: center; min-height: 48px; }
-.site-nav .nav-cta { min-height: var(--btn-s); padding: 0 var(--btn-pad-s); border: 1px solid var(--ground); }
-@media (max-width: 379px) {
-  .site-nav { letter-spacing: 0.03em; }
-  .site-nav .nav-cta { padding: 0 var(--sp-2); }
-}
-.lang { grid-area: lang; display: inline-flex; align-items: center; gap: 0; margin-right: calc(-1 * var(--sp-2)); }
+.site-nav a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+/* Sección que se está leyendo */
+.site-nav a.is-current { text-decoration-line: underline; }
+@media (max-width: 379px) { .site-nav { letter-spacing: 0.03em; } }
 .lang-btn {
-  min-width: var(--btn-m); min-height: var(--btn-m); padding: 0 var(--sp-2);
-  background: transparent; border: 0; color: var(--ground);
+  grid-area: lang; justify-self: end;
+  min-width: var(--btn-m); min-height: var(--btn-m); padding: 0; margin-right: calc(-1 * var(--sp-3));
+  background: transparent; border: 0; color: inherit;
   font-family: var(--mono); --fs: var(--fs-label); letter-spacing: 0.08em;
-  cursor: pointer; opacity: 0.6; text-decoration: none;
+  cursor: pointer; opacity: 0.7;
 }
-.lang-btn[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.lang-sep { opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) { .lang-btn:hover { opacity: 1; } }
 @media (min-width: 768px) {
   .site-header {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -426,13 +453,13 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
 @media (hover: hover) and (pointer: fine) { .btn-more:hover { background: var(--ink); color: var(--ground); } }
 
 /* Respuesta al pulsar: todo lo que se pulsa se hunde un poco (scale 0.97) en el momento del toque */
-.btn, .btn-more, .lang-btn, .lb-btn, .nav-cta {
+.btn, .btn-more, .lang-btn, .lb-btn {
   touch-action: manipulation;
   -webkit-user-select: none; user-select: none;
   transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease,
               color var(--dur-hover) ease, border-color var(--dur-hover) ease, opacity var(--dur-hover) ease;
 }
-.btn:active, .btn-more:active, .lang-btn:active, .lb-btn:active, .nav-cta:active { transform: scale(0.97); }
+.btn:active, .btn-more:active, .lang-btn:active, .lb-btn:active { transform: scale(0.97); }
 
 /* ---------- Enfoque y perfil ---------- */
 .approach {

@@ -17,6 +17,19 @@
 <!-- PLANTILLA DE LA WEB. Los textos van como {{t.CLAVE}} y se editan en js/contenido.js -->
 <template id="plantilla">
 <div class="page">
+<!-- Cabecera fija: sobre la portada va transparente; al bajar se oculta, al subir reaparece en beige -->
+<div class="topbar" id="topbar">
+<header class="site-header">
+<a href="#inicio" class="brand">Nicolás Valiero</a>
+<nav aria-label="Secciones" class="site-nav">
+<a href="#experiencia" data-sec="experiencia">{{t.navExp}}</a>
+<a href="#trabajo" data-sec="trabajo">{{t.navWork}}</a>
+<a href="#enfoque" data-sec="enfoque">{{t.navProfile}}</a>
+<a href="#contacto" data-sec="contacto">{{t.contact}}</a>
+</nav>
+<button type="button" data-act="toggleLang" lang="{{otherLang}}" aria-label="{{otherLangName}}" class="lang-btn lang">{{otherLangCode}}</button>
+</header>
+</div>
 <div class="wrap">
 
 <section id="inicio" aria-label="Portada" class="hero">
@@ -26,20 +39,6 @@
 </div>
 <div aria-hidden="true" class="hero-shade"></div>
 <div class="hero-inner">
-<header class="site-header">
-<a href="#inicio" class="brand">Nicolás Valiero</a>
-<nav aria-label="Secciones" class="site-nav">
-<a href="#experiencia">{{t.navExp}}</a>
-<a href="#trabajo">{{t.navWork}}</a>
-<a href="#enfoque">{{t.navProfile}}</a>
-<a href="#contacto" class="nav-cta">{{t.contact}}</a>
-</nav>
-<span role="group" aria-label="Idioma / Language" class="lang">
-<button type="button" data-act="setEs" aria-pressed="{{esPressed}}" class="lang-btn">ES</button>
-<span aria-hidden="true" class="lang-sep">/</span>
-<button type="button" data-act="setEn" aria-pressed="{{enPressed}}" class="lang-btn">EN</button>
-</span>
-</header>
 <div class="hero-copy">
 <p class="hero-kicker">{{t.available}}</p>
 <h1 class="hero-title">Nicolás<br>Valiero</h1>
