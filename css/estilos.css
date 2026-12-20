@@ -40,7 +40,7 @@
 
   /* Ancho, márgenes y separación entre fotos */
   --max: 1920px;
-  --text-col: clamp(400px, 33.4vw, 760px);   /* columna de texto derecha: proyectos y experiencia comparten eje */                                           /* ancho máximo del contenido */
+  --text-col: calc(50% - var(--sp-6) / 2);   /* columna de texto derecha: empieza en la mitad; proyectos y experiencia comparten eje */                                           /* ancho máximo del contenido */
   --gutter: clamp(20px, 3.34vw, 128px);                    /* margen lateral: 20 / 48 / 84 */
   --gap: clamp(12px, calc(4px + 1.481vw), 40px);           /* entre fotos: 12 / 24 / 40 */
 
