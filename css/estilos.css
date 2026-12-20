@@ -621,3 +621,8 @@ html.lb-abierto { overflow: hidden; }
   .lb-next { right: var(--sp-4); }
   .lb-count { bottom: var(--sp-4); line-height: 48px; }
 }
+
+/* Variante ?titulo=2: aperturas de proyecto sin etiqueta (número y años) sobre el título.
+   Sin la etiqueta, la columna de texto se alinea arriba con el título. */
+html.titulo-2 .proj-title .eyebrow { display: none; }
+@media (min-width: 960px) { html.titulo-2 .proj-head { align-items: start; } }
