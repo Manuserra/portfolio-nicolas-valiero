@@ -535,10 +535,11 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
   gap: var(--sp-5) var(--sp-7);
   padding: var(--sp-10) 0 0;
 }
-/* Desde 960 px la frase empieza en la mitad, en el mismo eje que el resto de la página,
-   y la etiqueta comparte línea base con su primera línea */
+/* Desde 960 px, cuatro cuartos como Perfil: la etiqueta en el primero y la frase desde el
+   segundo, alineada con la segunda columna de Especialidades */
 @media (min-width: 960px) {
-  .approach { grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-col)); column-gap: var(--sp-6); align-items: first baseline; }
+  .approach { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--sp-6); }
+  .approach .main-col { grid-column: 2 / -1; }
 }
 .approach-label { --fs: var(--fs-label); }
 .approach-statement { max-width: 34ch; --fs: var(--fs-statement); --lh: 1.2; font-weight: 300; }
@@ -658,8 +659,3 @@ html.titulo-2 .proj-title .eyebrow { display: none; }
 
 /* Variante ?titulo=2: el botón de las series lleva el número de fotos («… · +10 ↓», 26 caracteres) */
 html.titulo-2 .btn-more { min-width: calc(26.5 * (1ch + 0.08em) + 2 * var(--btn-pad-m)); }
-
-/* Variante ?titulo=2: Enfoque como estaba antes (frase a un cuarto del ancho) */
-@media (min-width: 960px) {
-  html.titulo-2 .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--sp-7); align-items: stretch; }
-}
