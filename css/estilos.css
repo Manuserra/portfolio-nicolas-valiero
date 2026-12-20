@@ -581,7 +581,7 @@ figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 
 /* ---------- Contacto y pie ---------- */
 .contact { padding: var(--sp-10) 0 var(--sp-8); }
 .contact-label { margin-bottom: var(--sp-5); --fs: var(--fs-label); }
-.contact-lead { margin-bottom: var(--sp-7); max-width: 32ch; --fs: var(--fs-lead-xl); --lh: 1.3; font-weight: 300; }
+.contact-lead { margin-bottom: var(--sp-8); max-width: 46ch; --fs: var(--fs-lead-xl); --lh: 1.3; font-weight: 300; }
 .email {
   display: inline-block; max-width: 100%;
   --fs: var(--fs-email); --lh: 1.05; font-weight: 300;
