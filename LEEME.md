@@ -100,6 +100,8 @@ Las reglas sobre qué se puede publicar están en `NOTAS-INTERNAS.md`, un archiv
 
 ## Publicar los cambios
 
+**Antes de cada subida:** ejecuta `./actualizar-version.sh`. Pone una versión nueva (`?v=fecha`) en las direcciones del CSS y del JS de `index.html`, `v2/` y `v3/`, para que los navegadores descarguen los archivos nuevos en lugar de usar los viejos de su caché. Sin esto, quien ya visitó la web puede ver durante unos minutos una mezcla de la versión vieja y la nueva.
+
 **Link público propio (GitHub Pages):** https://manuserra.github.io/portfolio-nicolas-valiero/ — se actualiza solo con cada push a `main` (v1 en la raíz, v2 en `/v2/`, v3 en `/v3/`).
 
 **Netlify (web de Nicolás):** la web está en Netlify, en la cuenta de Nicolás. Para actualizarla:

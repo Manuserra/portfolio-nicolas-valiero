@@ -39,7 +39,8 @@
   --sp-10: clamp(72px, calc(53.33px + 5.185vw), 192px);    /* 72 / 128 / 184 */
 
   /* Ancho, márgenes y separación entre fotos */
-  --max: 1920px;                                           /* ancho máximo del contenido */
+  --max: 1920px;
+  --text-col: clamp(400px, 33.4vw, 760px);   /* columna de texto derecha: proyectos y experiencia comparten eje */                                           /* ancho máximo del contenido */
   --gutter: clamp(20px, 3.34vw, 128px);                    /* margen lateral: 20 / 48 / 84 */
   --gap: clamp(12px, calc(4px + 1.481vw), 40px);           /* entre fotos: 12 / 24 / 40 */
 
@@ -129,13 +130,13 @@ a { color: var(--ink); text-decoration: none; }
 [id] { scroll-margin-top: calc(var(--topbar-h, 64px) + var(--sp-4)); }
 
 /* Etiquetas en IBM Plex Mono */
-.site-header, .hero-kicker, .hero-caption, .role, .cta-row, .sec-num, .job-dates, .job-place, .job-title,
+.site-header, .hero-kicker, .hero-caption, .role, .cta-row, .sec-num, .job-dates, .job-place,
 .idx-num, .idx-desc, .idx-arrow, .eyebrow, .facts dt, .credit, .series-head, .btn-more, figcaption,
 .approach-label, .col-label, .lvl, .contact-label, .contact-links, .footer, .lb-count {
   font-family: var(--mono);
   --lh: 1.5;
 }
-.hero-kicker, .hero-caption, .role, .cta-row, .sec-num, .job-place, .job-title, .idx-desc, .eyebrow, .facts dt,
+.hero-kicker, .hero-caption, .role, .cta-row, .sec-num, .job-dates, .job-place, .idx-desc, .eyebrow, .facts dt,
 .credit, .series-head, .btn-more, figcaption, .approach-label, .col-label, .contact-label, .contact-links, .footer, .site-header {
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -335,7 +336,10 @@ html.titulo-2 .intro-link {
 .h2 { --fs: var(--fs-h2); --lh: 1; }
 .sec-num { --fs: var(--fs-label); color: var(--grey); }
 
-/* ---------- Experiencia ---------- */
+/* ---------- Experiencia ----------
+   Fila: fechas y lugar son metadatos (etiquetas mono); empresa y puesto son lo principal (serif).
+   Desde 960 px, tres columnas; la de puesto y descripción comparte eje con la columna de texto
+   de los proyectos (--text-col), así toda la página se lee sobre la misma retícula. */
 .job {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -344,18 +348,18 @@ html.titulo-2 .intro-link {
   padding: var(--sp-6) 0;
   border-top: 1px solid var(--line);
 }
-.job-dates { grid-area: dates; --fs: var(--fs-label); color: var(--grey); }
+.job-dates { grid-area: dates; --fs: var(--fs-label); color: var(--grey); white-space: nowrap; }
 .job-firmcol { grid-area: firm; }
 .job-desc { grid-area: desc; margin-top: var(--sp-2); }
 .job-firm { --fs: var(--fs-firm); --lh: 1.1; }
 .job-place { margin-top: var(--sp-1); --fs: var(--fs-label-sm); letter-spacing: 0.06em; color: var(--grey); }
-.job-title { --fs: var(--fs-label); letter-spacing: 0.06em; }
-.job-role { margin-top: var(--sp-2); max-width: 60ch; --fs: var(--fs-job-role); --lh: 1.45; }
+.job-title { --fs: var(--fs-list); --lh: 1.3; }
+.job-role { margin-top: var(--sp-2); max-width: 60ch; --fs: var(--fs-job-role); --lh: 1.45; color: var(--grey-dark); }
 @media (min-width: 640px) {
-  .job { grid-template-columns: clamp(96px, 9vw, 200px) minmax(0, 1fr); grid-template-areas: "dates firm" "dates desc"; align-items: baseline; }
+  .job { grid-template-columns: clamp(120px, 9vw, 200px) minmax(0, 1fr); grid-template-areas: "dates firm" "dates desc"; align-items: baseline; }
 }
-@media (min-width: 1024px) {
-  .job { grid-template-columns: clamp(96px, 9vw, 200px) minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "dates firm desc"; }
+@media (min-width: 960px) {
+  .job { grid-template-columns: clamp(120px, 9vw, 200px) minmax(0, 1fr) minmax(0, var(--text-col)); grid-template-areas: "dates firm desc"; }
   .job-desc { margin-top: 0; }
 }
 
@@ -401,7 +405,7 @@ html.titulo-2 .intro-link {
 }
 .proj-head--rule { padding-top: var(--sp-8); border-top: 1px solid var(--ink); }
 @media (min-width: 960px) {
-  .proj-head { grid-template-columns: minmax(0, 1fr) minmax(0, clamp(400px, 33.4vw, 760px)); align-items: start; }
+  .proj-head { grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-col)); align-items: start; }
 }
 .eyebrow { margin-bottom: var(--sp-4); max-width: 48ch; --fs: var(--fs-label); color: var(--grey); }
 .h3-lg { --fs: var(--fs-h3-lg); --lh: 0.95; }
