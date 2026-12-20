@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F1EC">
 <title>Nicolás Valiero — Portfolio</title>
 <meta name="description" content="Nicolás Valiero — Diseñador de moda, patronista y jefe de producción. Portfolio: Monasterio, In the Middle, La Nativa, Monasterio × Norte.">
 <meta property="og:title" content="Nicolás Valiero — Portfolio">
@@ -369,15 +370,14 @@
 </footer>
 
 
-<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{t.viewer}}" class="lb">
-<img src="{{lbSrc}}" alt="{{lbAlt}}" class="lb-img">
+<!-- Visor de fotos: diálogo nativo (foco, Esc y fondo inerte los gestiona el navegador) -->
+<dialog class="lb" aria-label="{{t.viewer}}">
+<div class="lb-stage"><img src="" alt="" class="lb-img"></div>
 <button type="button" data-act="lbClose" aria-label="{{t.close}}" class="lb-btn lb-close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button type="button" data-act="lbPrev" aria-label="{{t.prev}}" class="lb-btn lb-prev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" data-act="lbNext" aria-label="{{t.next}}" class="lb-btn lb-next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-<p class="lb-count">{{lbCount}}</p>
-</div>
-</sc-if>
+<p class="lb-count" aria-live="polite"></p>
+</dialog>
 </div>
 </div>
 </template>

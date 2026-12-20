@@ -26,7 +26,7 @@ portfolio-proyecto/
 | `<sc-if value="{{show01}}"> … </sc-if>` | Muestra las fotos ocultas de una serie cuando se pulsa «Ver serie completa» |
 | `data-act="t01"` | Al hacer clic, abre o cierra la serie `01` |
 | `data-act="setEs"` / `data-act="setEn"` | Cambia el idioma |
-| `<button data-zoom><img …></button>` | La foto se puede ampliar en el visor. El visor se maneja con flechas y se cierra con Esc |
+| `<button data-zoom><img …></button>` | La foto se puede ampliar en el visor (un `<dialog>` nativo). Se maneja con flechas, deslizando en el móvil, y se cierra con Esc o tocando el fondo |
 
 ## Tareas habituales
 
@@ -52,6 +52,17 @@ portfolio-proyecto/
 - El contenido llega hasta 1920 px de ancho; la portada ocupa siempre la ventana entera.
 - Puntos de corte: 600, 640, 768, 900, 960 y 1024 px. Hay un ajuste propio para móviles en horizontal.
 - Revisado sin scroll horizontal de 320 a 3440 px, en español y en inglés.
+
+## Movimiento e interacción
+
+Revisado con las skills de Emil Kowalski. Criterio: se anima poco, rápido y solo cuando ayuda a entender qué pasó.
+
+- Tokens en `:root` de `css/estilos.css`: `--ease-out` (curva fuerte) y tiempos `--dur-press` 160 ms, `--dur-hover` 200 ms, `--dur-enter` 250 ms, `--dur-modal` 200 ms y `--dur-exit` 150 ms.
+- Al pulsar, botones y controles se hunden un poco (`scale(0.97)`); las fotos solo se apagan.
+- El visor se abre con un fundido de 200 ms y se cierra en 150 ms. Cambiar de foto es instantáneo.
+- «Ver serie completa» hace entrar las fotos nuevas todas juntas; «Ver menos» compensa el scroll para que el botón no se mueva.
+- El hover solo existe con ratón (`(hover: hover) and (pointer: fine)`). Con «reducir movimiento» activado en el sistema se quitan los desplazamientos y se dejan los fundidos.
+- `js/app.js` solo vuelve a pintar la página al cambiar de idioma; abrir una serie o el visor no pierde el foco del teclado ni la posición.
 
 ## Reglas de contenido
 
