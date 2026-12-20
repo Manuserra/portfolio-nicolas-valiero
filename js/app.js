@@ -115,24 +115,61 @@
   window.addEventListener('scroll', marcarSeccion, { passive: true });
 
   // ---------- «Ver serie completa» / «Ver menos» ----------
+  // Abrir y cerrar una serie con movimiento: la galería crece o se encoge en altura
+  // (ease-in-out, 450 ms). Al cerrar, la página acompaña solo lo necesario para que el
+  // botón termine a la vista en la parte baja de la pantalla. Sin animación si el
+  // usuario pidió menos movimiento.
+  const DUR_SERIE = 450;
+  const suave = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - 8 * (1 - t) ** 4);   // ≈ cubic-bezier(0.77, 0, 0.175, 1)
+  const menosMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function alternarSerie(k) {
     const extra = document.getElementById('extra-' + k);
     const boton = root.querySelector(`[data-act="t${k}"]`);
+    const grid = extra.parentElement;
+    if (grid.dataset.animando) return;            // ignora clics mientras se mueve
     const abrir = !state.abiertos[k];
     state.abiertos[k] = abrir;
-    const antes = boton.getBoundingClientRect().top;
+    boton.textContent = etiquetaSerie(k, C.textos[state.lang]);
+    boton.setAttribute('aria-expanded', String(abrir));
+
+    const h0 = grid.offsetHeight;
     if (abrir) {
-      // Las fotos nuevas entran juntas, en un solo movimiento (ver .extra.is-new en el CSS)
       extra.classList.add('is-new');
       extra.hidden = false;
       setTimeout(() => extra.classList.remove('is-new'), 400);
-    } else {
-      extra.hidden = true;
-      // Compensar el scroll para que el botón se quede bajo el dedo
-      window.scrollBy({ top: boton.getBoundingClientRect().top - antes, behavior: 'instant' });
     }
-    boton.textContent = etiquetaSerie(k, C.textos[state.lang]);
-    boton.setAttribute('aria-expanded', String(abrir));
+    // Altura final: con las fotos extra visibles (abrir) u ocultas (cerrar)
+    if (!abrir) extra.hidden = true;
+    const h1 = grid.offsetHeight;
+    if (!abrir) extra.hidden = false;             // siguen visibles mientras se encoge
+
+    if (menosMovimiento()) { extra.hidden = !abrir; return; }
+
+    // Cerrar: cuánto subir la página para que el botón acabe a la vista
+    const s0 = window.scrollY;
+    let s1 = s0;
+    if (!abrir) {
+      const finBoton = boton.getBoundingClientRect().bottom + s0 - (h0 - h1);
+      const margen = 32;
+      s1 = Math.min(s0, Math.max(0, finBoton + margen - window.innerHeight));
+    }
+
+    grid.dataset.animando = '1';
+    grid.style.overflow = 'hidden';
+    grid.style.height = h0 + 'px';
+    const t0 = performance.now();
+    const paso = (ahora) => {
+      const t = Math.min(1, (ahora - t0) / DUR_SERIE);
+      const e = suave(t);
+      grid.style.height = (h0 + (h1 - h0) * e) + 'px';
+      if (s1 !== s0) window.scrollTo({ top: s0 + (s1 - s0) * e, behavior: 'instant' });
+      if (t < 1) { requestAnimationFrame(paso); return; }
+      if (!abrir) extra.hidden = true;
+      grid.style.height = ''; grid.style.overflow = '';
+      delete grid.dataset.animando;
+    };
+    requestAnimationFrame(paso);
   }
 
   // ---------- Visor de fotos ----------
