@@ -260,7 +260,18 @@ a { color: var(--ink); text-decoration: none; }
 .hero-copy { padding-bottom: var(--sp-7); }
 .hero-kicker { margin-bottom: var(--sp-5); max-width: 32ch; --fs: var(--fs-label); }
 .hero-title { --fs: var(--fs-hero); --lh: 0.88; letter-spacing: -0.02em; }
-.hero-caption { margin-top: var(--sp-5); --fs: var(--fs-label-xs); opacity: 0.85; }
+/* Nombre a la izquierda y crédito de las dos fotos a la derecha, con el crédito apoyado
+   en la línea base de «Valiero» (last baseline). En móvil, el crédito va debajo, a la derecha. */
+.hero-copy {
+  display: flex; justify-content: space-between; gap: var(--sp-5);
+  align-items: flex-end;            /* respaldo para navegadores sin «last baseline» */
+  align-items: last baseline;
+}
+.hero-caption { text-align: right; --fs: var(--fs-label-xs); opacity: 0.85; }
+@media (max-width: 767px) {
+  .hero-copy { flex-direction: column; align-items: stretch; }
+  .hero-caption { margin-top: var(--sp-2); }
+}
 @media (min-width: 600px) { .hero-kicker { max-width: none; } }
 
 /* ---------- Presentación ---------- */
