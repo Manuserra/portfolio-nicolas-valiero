@@ -436,7 +436,7 @@ html.titulo-2 .intro-link {
 .eyebrow { margin-bottom: var(--sp-4); max-width: 48ch; --fs: var(--fs-label); color: var(--grey); }
 .h3-lg { --fs: var(--fs-h3-lg); --lh: 0.95; }
 .h3-sm { --fs: var(--fs-h3-sm); --lh: 0.95; }
-.lead { max-width: 52ch; --fs: var(--fs-body); --lh: 1.5; text-wrap: pretty; }
+.lead { max-width: 54ch; --fs: var(--fs-body); --lh: 1.5; text-wrap: pretty; }
 .facts { margin-top: var(--sp-7); }
 /* Columna de etiquetas: 12 veces el cuerpo de la etiqueta, lo que mide la más larga
    («MODELOS DE CAMISA»); igual en todos los proyectos para que los valores queden alineados. */
