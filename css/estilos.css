@@ -505,7 +505,10 @@ html.titulo-2 .intro-link {
 @starting-style { .extra.is-new > * { opacity: 0; transform: translateY(8px); } }
 figcaption { margin-top: var(--sp-3); --fs: var(--fs-label-xs); letter-spacing: 0.06em; color: var(--grey); }
 
-.more { margin: var(--gap) 0 var(--sp-9); }
+/* El botón se separa de las fotos un poco más que las fotos entre sí (×1,6, en la retícula de 8):
+   24 px de hueco entre fotos → 40 px sobre el botón; así no se lee como una fila más de la galería. */
+.more { margin: calc(var(--gap) * 1.6) 0 var(--sp-9); }
+@supports (width: round(nearest, 1px, 8px)) { .more { margin-top: round(nearest, calc(var(--gap) * 1.6), 8px); } }
 .btn-more {
   min-height: var(--btn-m); padding: 0 var(--btn-pad-m);
   background: transparent; border: 1px solid var(--ink); color: var(--ink);
