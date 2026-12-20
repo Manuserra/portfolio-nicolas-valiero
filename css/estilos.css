@@ -456,7 +456,7 @@ html.titulo-2 .intro-link {
 .series-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
   gap: var(--sp-1) var(--sp-4);
-  padding-top: var(--sp-5); border-top: 1px solid var(--ink);
+  padding-top: var(--sp-5); border-top: 1px solid var(--line);   /* gris: separa series dentro de un proyecto; la negra separa proyectos */
   margin-bottom: var(--sp-5);
   --fs: var(--fs-label-sm);
 }
