@@ -162,20 +162,21 @@ a { color: var(--ink); text-decoration: none; }
   position: relative;
   /* Ocupa todo el ancho de la ventana aunque esté dentro de .wrap */
   margin-inline: calc(50% - 50vw);
-  height: clamp(480px, calc(100vh - var(--topbar-h, 96px)), 860px);
+  margin-top: calc(-1 * var(--topbar-h, 64px));   /* sube por detrás de la cabecera */
+  height: clamp(560px, 92vh, 860px);
   overflow: hidden;
   background: var(--ink);
   color: var(--ground);
 }
-@supports (height: 1svh) { .hero { height: clamp(480px, calc(100svh - var(--topbar-h, 96px)), 860px); } }
+@supports (height: 1svh) { .hero { height: clamp(560px, 92svh, 860px); } }
 @media (min-width: 768px) {
-  .hero { height: max(560px, min(62vw, calc(100vh - var(--topbar-h, 64px)))); }
-  @supports (height: 1svh) { .hero { height: max(560px, min(62vw, calc(100svh - var(--topbar-h, 64px)))); } }
+  .hero { height: max(600px, min(62vw, 100vh)); }
+  @supports (height: 1svh) { .hero { height: max(600px, min(62vw, 100svh)); } }
 }
 /* Pantallas bajas (móvil en horizontal): la portada se adapta a su contenido */
 @media (orientation: landscape) and (max-height: 540px) {
-  .hero, .hero-inner { height: auto; min-height: calc(100vh - var(--topbar-h, 64px)); }
-  @supports (height: 1svh) { .hero, .hero-inner { min-height: calc(100svh - var(--topbar-h, 64px)); } }
+  .hero, .hero-inner { height: auto; min-height: 100vh; }
+  @supports (height: 1svh) { .hero, .hero-inner { min-height: 100svh; } }
   .hero-copy { padding-top: var(--sp-6); }
 }
 .hero-media { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -190,17 +191,21 @@ a { color: var(--ink); text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  padding-top: var(--topbar-h, 64px);   /* el texto de la portada empieza debajo de la cabecera */
 }
 
 /* ---------- Cabecera ----------
-   Una sola regla: siempre visible arriba, con fondo beige y texto negro, igual en toda la página.
-   Es sticky, así que ocupa su propio espacio: la portada empieza debajo y nada pasa por detrás. */
+   Siempre visible arriba (sticky). Arriba del todo, sobre la portada, es transparente (.is-top);
+   en cuanto se hace scroll pasa a fondo beige y texto negro, así ningún texto de la portada
+   llega a pasar por detrás de un menú transparente. */
 .topbar {
   position: sticky; top: 0; z-index: 900;
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   padding-top: env(safe-area-inset-top);
   background: var(--ground); color: var(--ink);
+  transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease;
 }
+.topbar.is-top { background-color: transparent; color: var(--ground); }
 
 /* En móvil: nombre + idioma arriba y secciones debajo; desde 768 px, todo en una línea.
    Cada fila mide 48 px (zona táctil cómoda y múltiplo de 8). La línea inferior va de margen a margen
@@ -214,8 +219,10 @@ a { color: var(--ink); text-decoration: none; }
   align-items: center;
   column-gap: var(--sp-4);
   border-bottom: 1px solid var(--line);
+  transition: border-color var(--dur-hover) ease;
   --fs: var(--fs-label);
 }
+.topbar.is-top .site-header { border-bottom-color: rgba(243, 241, 236, 0.5); }
 .site-header a { color: inherit; }
 @media (hover: hover) and (pointer: fine) { .site-header a:hover { color: inherit; opacity: 0.6; } }
 .brand { grid-area: brand; font-weight: 500; }

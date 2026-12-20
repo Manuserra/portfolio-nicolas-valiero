@@ -77,8 +77,8 @@
   }
 
   // ---------- Cabecera ----------
-  // Siempre visible (sticky en el CSS). Aquí solo se mide su alto (--topbar-h, para la portada
-  // y las anclas) y se marca en el menú la sección que se está leyendo.
+  // Siempre visible (sticky en el CSS). Aquí se mide su alto (--topbar-h, para la portada
+  // y las anclas), se marca la sección que se está leyendo y se pone transparente arriba del todo.
   const cab = { seccion: null, ro: null };
   function iniciarCabecera() {
     const bar = document.getElementById('topbar');
@@ -89,10 +89,12 @@
     cab.seccion = null;
     marcarSeccion();
   }
-  // La sección activa es la última cuyo comienzo ya pasó la mitad de la pantalla
+  // La sección activa es la última cuyo comienzo ya pasó la mitad de la pantalla.
+  // Arriba del todo, sobre la portada, la cabecera va transparente (.is-top).
   function marcarSeccion() {
     const bar = document.getElementById('topbar');
     if (!bar) return;
+    bar.classList.toggle('is-top', window.scrollY <= 8);
     const mitad = window.innerHeight / 2;
     let actual = '';
     for (const [id, sec] of [['experiencia', 'experiencia'], ['trabajo', 'trabajo'], ['enfoque', 'enfoque'], ['perfil', 'enfoque'], ['contacto', 'contacto']]) {

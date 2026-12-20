@@ -56,7 +56,7 @@ portfolio-proyecto/
 
 ## Cabecera
 
-- Siempre visible arriba (`.topbar`, `position: sticky`), con fondo beige y texto negro, igual en toda la página. Ocupa su propio espacio: la portada empieza debajo y nada pasa por detrás.
+- Siempre visible arriba (`.topbar`, `position: sticky`). Arriba del todo, sobre la portada, es transparente con texto beige; en cuanto se hace scroll pasa a fondo beige y texto negro, así ningún texto de la portada pasa por detrás de un menú transparente. La portada sube por detrás de la barra y ocupa la pantalla completa.
 - Compacta: 64 px en escritorio (una fila) y 96 px en móvil (dos filas de 48).
 - La sección que se está leyendo queda subrayada en el menú.
 - «Contactar» es un enlace más y el idioma es un único botón que muestra el otro idioma («EN» o «ES»).
